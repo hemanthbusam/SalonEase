@@ -1,0 +1,442 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Admin Dashboard | SalonEase
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}?v=1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="{% url 'dashboard:index' %}"
+                   class="sidebar-logo">
+
+                    <i class="fa-solid fa-scissors"></i>
+
+                    <span>SalonEase</span>
+
+                </a>
+
+                <p class="sidebar-subtitle">
+                    ADMIN PANEL
+                </p>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close navigation">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="sidebar-content">
+
+                <p class="menu-heading">
+                    MAIN MENU
+                </p>
+
+                <nav class="sidebar-nav"
+                     aria-label="Admin navigation">
+
+                    <a href="{% url 'dashboard:index' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+
+                        <i class="fa-solid fa-table-columns"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+                    <a href="{% url 'dashboard:appointments' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'appointments' %}active{% endif %}">
+
+                        <i class="fa-regular fa-calendar-check"></i>
+
+                        <span>Appointments</span>
+
+                    </a>
+
+                
+<a href="{% url 'dashboard:services' %}"
+   class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">
+
+    <i class="fa-solid fa-scissors"></i>
+
+    <span>Services</span>
+
+</a>
+
+
+                    <a href="#"
+                       class="nav-link coming-soon"
+                       data-module="Employees"
+                       aria-disabled="true">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span>Employees</span>
+
+                    </a>
+
+                    <a href="#"
+                       class="nav-link coming-soon"
+                       data-module="Customers"
+                       aria-disabled="true">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                        <span>Customers</span>
+
+                    </a>
+
+                    <a href="#"
+                       class="nav-link coming-soon"
+                       data-module="Payments"
+                       aria-disabled="true">
+
+                        <i class="fa-solid fa-credit-card"></i>
+
+                        <span>Payments</span>
+
+                    </a>
+
+                    <p class="menu-heading">
+                        MANAGEMENT
+                    </p>
+
+                    <a href="#"
+                       class="nav-link coming-soon"
+                       data-module="Reports"
+                       aria-disabled="true">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <span>Reports</span>
+
+                    </a>
+
+                    <a href="#"
+                       class="nav-link coming-soon"
+                       data-module="Settings"
+                       aria-disabled="true">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                    <a href="{% url 'home' %}"
+                       class="nav-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        <span>View Website</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                <form method="POST"
+                      action="{% url 'dashboard:logout' %}"
+                      id="logoutForm">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="logout-link">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        <span>Logout</span>
+
+                    </button>
+
+                </form>
+
+                <p class="sidebar-copyright">
+
+                    &copy; {% now "Y" %} SalonEase
+
+                </p>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <div class="main-wrapper">
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div class="header-title">
+
+                        <h1>
+
+                            {% block page_heading %}
+                                {{ page_title|default:"Dashboard" }}
+                            {% endblock %}
+
+                        </h1>
+
+                        <p class="header-date"
+                           id="currentDate">
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <div class="notification-wrapper">
+
+                        <button type="button"
+                                class="notification-btn"
+                                id="notificationBtn"
+                                aria-label="Notifications"
+                                aria-controls="notificationDropdown"
+                                aria-expanded="false">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                        </button>
+
+                        <div class="notification-dropdown"
+                             id="notificationDropdown"
+                             hidden>
+
+                            <div class="dropdown-heading">
+
+                                <h3>Notifications</h3>
+
+                            </div>
+
+                            <div class="empty-notifications">
+
+                                <i class="fa-regular fa-bell-slash"></i>
+
+                                <p>
+                                    No notifications to display.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-wrapper">
+
+                        <button type="button"
+                                class="admin-profile"
+                                id="profileBtn"
+                                aria-controls="profileDropdown"
+                                aria-expanded="false">
+
+                            <div class="profile-avatar">
+
+                                {{ request.user.username|first|upper }}
+
+                            </div>
+
+                            <div class="profile-info">
+
+                                <span class="profile-name">
+
+                                    {{ request.user.get_full_name|default:request.user.username }}
+
+                                </span>
+
+                                <span class="profile-role">
+
+                                    {% if request.user.is_superuser %}
+                                        Administrator
+                                    {% else %}
+                                        Staff Member
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                        </button>
+
+                        <div class="profile-dropdown"
+                             id="profileDropdown"
+                             hidden>
+
+                            <div class="profile-dropdown-info">
+
+                                <strong>
+                                    {{ request.user.username }}
+                                </strong>
+
+                                <span>
+                                    {{ request.user.email }}
+                                </span>
+
+                            </div>
+
+                            <a href="#"
+                               class="dropdown-link coming-soon"
+                               data-module="Account Settings"
+                               aria-disabled="true">
+
+                                <i class="fa-solid fa-gear"></i>
+
+                                Account Settings
+
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'dashboard:logout' %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="dropdown-logout">
+
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="dashboard-main"
+                  id="mainContent">
+
+                {% if messages %}
+
+                    <div class="message-container">
+
+                        {% for message in messages %}
+
+                            <div class="dashboard-message {{ message.tags }}"
+                                 role="status">
+
+                                <span>
+                                    {{ message }}
+                                </span>
+
+                                <button type="button"
+                                        class="message-close"
+                                        aria-label="Dismiss message">
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    &copy; {% now "Y" %} SalonEase.
+                    All rights reserved.
+
+                </p>
+
+                <span>
+                    Admin Management System
+                </span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <div class="toast-container"
+         id="toastContainer"
+         aria-live="polite">
+    </div>
+
+    <script src="{% static 'js/dashboard.js' %}?v=1"></script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

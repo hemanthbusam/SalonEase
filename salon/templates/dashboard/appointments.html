@@ -1,0 +1,811 @@
+
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'css/appointments.css' %}?v=1">
+{% endblock %}
+
+{% block title %}
+    Appointment Management | SalonEase
+{% endblock %}
+
+{% block page_heading %}
+    Appointment Management
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <h2>Appointment Management</h2>
+    <p>
+        View, search and manage all customer appointments
+        in one place.
+    </p>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon pink">
+            <i class="fa-regular fa-calendar-check"></i>
+        </div>
+        <p class="stat-label">Total Appointments</p>
+        <h2 class="stat-value">{{ total_appointments }}</h2>
+        <p class="stat-description">All customer bookings</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <p class="stat-label">Confirmed</p>
+        <h2 class="stat-value">{{ confirmed_appointments }}</h2>
+        <p class="stat-description">Confirmed appointments</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <p class="stat-label">Completed</p>
+        <h2 class="stat-value">{{ completed_appointments }}</h2>
+        <p class="stat-description">Successfully completed services</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red">
+            <i class="fa-regular fa-calendar-xmark"></i>
+        </div>
+        <p class="stat-label">Cancelled</p>
+        <h2 class="stat-value">{{ cancelled_appointments }}</h2>
+        <p class="stat-description">Cancelled appointments</p>
+    </div>
+
+</section>
+
+<section class="dashboard-card appointment-filter-card">
+
+    <div class="card-header">
+        <div>
+            <h2>Search and Filters</h2>
+            <p>
+                Find appointments using customer details,
+                status, employee or date.
+            </p>
+        </div>
+        <i class="fa-solid fa-filter"></i>
+    </div>
+
+    <div class="card-body">
+
+        <form method="GET"
+              id="appointmentFilterForm"
+              class="appointment-filter-form">
+
+            <div class="filter-grid">
+
+                <div class="filter-group search-group">
+
+                    <label for="search">Search Appointments</label>
+
+                    <div class="filter-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                               id="search"
+                               name="search"
+                               value="{{ search }}"
+                               maxlength="150"
+                               placeholder="Booking ID, name or phone">
+                    </div>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="status">Appointment Status</label>
+
+                    <select id="status" name="status">
+
+                        <option value="">All Statuses</option>
+
+                        <option value="pending"
+                            {% if selected_status == "pending" %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="confirmed"
+                            {% if selected_status == "confirmed" %}selected{% endif %}>
+                            Confirmed
+                        </option>
+
+                        <option value="completed"
+                            {% if selected_status == "completed" %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                        <option value="cancelled"
+                            {% if selected_status == "cancelled" %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                        <option value="rescheduled"
+                            {% if selected_status == "rescheduled" %}selected{% endif %}>
+                            Rescheduled
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="employee">Employee</label>
+
+                    <select id="employee" name="employee">
+
+                        <option value="">All Employees</option>
+
+                        {% for employee in employees %}
+
+                            <option value="{{ employee.id }}"
+                                {% if selected_employee == employee.id|stringformat:"s" %}selected{% endif %}>
+                                {{ employee.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="fromDate">From Date</label>
+
+                    <input type="date"
+                           id="fromDate"
+                           name="from_date"
+                           value="{{ from_date }}">
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="toDate">To Date</label>
+
+                    <input type="date"
+                           id="toDate"
+                           name="to_date"
+                           value="{{ to_date }}">
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="sort">Sort By</label>
+
+                    <select id="sort" name="sort">
+
+                        <option value="newest"
+                            {% if selected_sort == "newest" %}selected{% endif %}>
+                            Newest Bookings
+                        </option>
+
+                        <option value="oldest"
+                            {% if selected_sort == "oldest" %}selected{% endif %}>
+                            Oldest Bookings
+                        </option>
+
+                        <option value="upcoming"
+                            {% if selected_sort == "upcoming" %}selected{% endif %}>
+                            Appointment Date
+                        </option>
+
+                        <option value="amount_high"
+                            {% if selected_sort == "amount_high" %}selected{% endif %}>
+                            Highest Amount
+                        </option>
+
+                        <option value="amount_low"
+                            {% if selected_sort == "amount_low" %}selected{% endif %}>
+                            Lowest Amount
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="filterError"
+               class="filter-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="filter-actions">
+
+                <button type="submit"
+                        class="appointment-btn primary-btn">
+
+                    <i class="fa-solid fa-filter"></i>
+                    Apply Filters
+
+                </button>
+
+                <a href="{{ request.path }}"
+                   class="appointment-btn secondary-btn">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset Filters
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="dashboard-card appointment-table-card">
+
+    <div class="card-header">
+
+        <div>
+            <h2>All Appointments</h2>
+            <p>Manage customer booking records</p>
+        </div>
+
+
+<a href="{% url 'dashboard:appointment_export' %}{% if filter_query %}?{{ filter_query }}{% endif %}"
+   class="appointment-btn export-btn"
+   title="Download appointment records as CSV">
+
+    <i class="fa-solid fa-file-csv"></i>
+
+    Export CSV
+
+</a>
+
+
+    </div>
+
+    <div class="appointment-table-info">
+
+        {% if page_obj %}
+
+            <p>
+                Showing {{ page_obj.start_index }}
+                to {{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }}
+                appointments
+            </p>
+
+        {% else %}
+
+            <p>Appointment records</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="dashboard-table appointment-table">
+
+            <thead>
+
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Services</th>
+                    <th>Employee</th>
+                    <th>Date & Time</th>
+                    <th>Duration</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+
+                    <tr>
+
+                        <td>
+                            <span class="booking-id">
+                                {{ appointment.booking_id }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <div class="customer-cell">
+
+                                <div class="customer-avatar">
+                                    {{ appointment.customer.full_name|first|upper }}
+                                </div>
+
+                                <div>
+
+                                    <div class="customer-name">
+                                        {{ appointment.customer.full_name }}
+                                    </div>
+
+                                    <small class="muted-text">
+                                        {{ appointment.customer.phone }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="appointment-services">
+
+                                {% for service in appointment.services.all %}
+
+                                    <span class="service-tag">
+                                        {{ service.name }}
+                                    </span>
+
+                                {% empty %}
+
+                                    —
+
+                                {% endfor %}
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            {{ appointment.stylist.name }}
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                {{ appointment.appointment_date|date:"d M Y" }}
+                            </strong>
+
+                            <br>
+
+                            <small class="muted-text">
+
+                                {{ appointment.appointment_time|time:"h:i A" }}
+                                -
+                                {{ appointment.end_time|time:"h:i A" }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+                            {{ appointment.total_duration }} min
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                ₹{{ appointment.total_amount|floatformat:2 }}
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {% if appointment.payment %}
+
+                                <span class="payment-badge {{ appointment.payment.status }}">
+                                    {{ appointment.payment.get_status_display }}
+                                </span>
+
+                                <br>
+
+                                <small class="muted-text">
+                                    {{ appointment.payment.get_payment_method_display }}
+                                </small>
+
+                            {% else %}
+
+                                <span class="muted-text">
+                                    No payment record
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge {{ appointment.status }}">
+                                {{ appointment.get_status_display }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="appointment-actions">
+
+<button type="button"
+        class="action-btn view-btn"
+        data-booking-id="{{ appointment.booking_id }}"
+        data-details-url="{% url 'dashboard:appointment_details' appointment.booking_id %}"
+        title="View appointment"
+        aria-label="View appointment">
+
+    <i class="fa-regular fa-eye"></i>
+
+</button>
+
+
+                                
+
+
+<button type="button"
+        class="action-btn edit-btn"
+        data-booking-id="{{ appointment.booking_id }}"
+        data-status="{{ appointment.status }}"
+        data-payment-status="{{ appointment.payment.status|default:'' }}"
+        data-appointment-date="{{ appointment.appointment_date|date:'Y-m-d' }}"
+        data-appointment-time="{{ appointment.appointment_time|time:'H:i' }}"
+        data-employee-available="{{ appointment.stylist.is_available|yesno:'true,false' }}"
+        data-update-url="{% url 'dashboard:appointment_update_status' appointment.booking_id %}"
+        data-cancel-url="{% url 'dashboard:appointment_cancel' appointment.booking_id %}"
+        data-reschedule-url="{% url 'dashboard:appointment_reschedule' appointment.booking_id %}"
+        title="Manage appointment"
+        aria-label="Manage appointment">
+
+    <i class="fa-solid fa-pen-to-square"></i>
+
+</button>
+
+
+
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="10">
+
+                            <div class="empty-state">
+
+                                <i class="fa-regular fa-calendar-xmark"></i>
+
+                                <h3>No appointments found</h3>
+
+                                <p>
+                                    Appointment records matching
+                                    your filters will appear here.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+
+        <div class="appointment-pagination">
+
+            <div class="pagination-info">
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </div>
+
+            <div class="pagination-buttons">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page=1"
+                       class="pagination-btn"
+                       aria-label="First page">
+
+                        <i class="fa-solid fa-angles-left"></i>
+
+                    </a>
+
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                       class="pagination-btn"
+                       aria-label="Previous page">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </a>
+
+                {% endif %}
+
+                <span class="pagination-btn active"
+                      aria-current="page">
+
+                    {{ page_obj.number }}
+
+                </span>
+
+                {% if page_obj.has_next %}
+
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                       class="pagination-btn"
+                       aria-label="Next page">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </a>
+
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}"
+                       class="pagination-btn"
+                       aria-label="Last page">
+
+                        <i class="fa-solid fa-angles-right"></i>
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<dialog id="appointmentDetailsModal"
+        class="appointment-modal"
+        aria-labelledby="appointmentDetailsTitle">
+
+    <div class="appointment-modal-content">
+
+        <div class="appointment-modal-header">
+
+            <div>
+
+                <h2 id="appointmentDetailsTitle">
+                    Appointment Details
+                </h2>
+
+                <p>Complete customer booking information</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close-btn"
+                    data-close-modal="appointmentDetailsModal"
+                    aria-label="Close appointment details">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="appointment-modal-body"
+             id="appointmentDetailsContent">
+
+            <div class="empty-state">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <p>Appointment details will appear here.</p>
+
+            </div>
+
+        </div>
+
+        <div class="appointment-modal-footer">
+
+            <button type="button"
+                    class="appointment-btn secondary-btn"
+                    data-close-modal="appointmentDetailsModal">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<dialog id="appointmentManageModal"
+        class="appointment-modal"
+        aria-labelledby="appointmentManageTitle">
+
+    <div class="appointment-modal-content">
+
+        <div class="appointment-modal-header">
+
+            <div>
+
+                <h2 id="appointmentManageTitle">
+                    Manage Appointment
+                </h2>
+
+                <p id="manageBookingId"></p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close-btn"
+                    data-close-modal="appointmentManageModal"
+                    aria-label="Close manage appointment">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="appointment-modal-body">
+
+            <form id="appointmentStatusForm">
+
+                {% csrf_token %}
+
+                <div class="manage-current-status">
+
+                    <span>Current Status</span>
+
+                    <span id="manageCurrentStatus"
+                          class="status-badge">
+                    </span>
+
+                </div>
+
+                <p id="manageStatusMessage"
+                   class="manage-status-message"
+                   role="status"
+                   hidden>
+                </p>
+
+                <div class="manage-action-list">
+
+                    <button type="button"
+                            id="confirmAppointmentBtn"
+                            class="manage-action-btn"
+                            disabled>
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <span>
+
+                            <strong>
+                                Confirm Appointment
+                            </strong>
+
+                            <small>
+                                Confirm a pending booking
+                            </small>
+
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                            id="completeAppointmentBtn"
+                            class="manage-action-btn"
+                            disabled>
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+
+                            <strong>
+                                Mark as Completed
+                            </strong>
+
+                            <small>
+                                Complete the salon service
+                            </small>
+
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                            id="rescheduleAppointmentBtn"
+                            class="manage-action-btn"
+                            disabled>
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <span>
+
+                            <strong>
+                                Reschedule Appointment
+                            </strong>
+
+                            <small>
+                                Change appointment date and time
+                            </small>
+
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                            id="cancelAppointmentBtn"
+                            class="manage-action-btn danger-action"
+                            disabled>
+
+                        <i class="fa-solid fa-ban"></i>
+
+                        <span>
+
+                            <strong>
+                                Cancel Appointment
+                            </strong>
+
+                            <small>
+                                Cancel the customer booking
+                            </small>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="appointment-modal-footer">
+
+            <button type="button"
+                    class="appointment-btn secondary-btn"
+                    data-close-modal="appointmentManageModal">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+
+    <script src="{% static 'js/appointments.js' %}?v=1"></script>
+{% endblock %}

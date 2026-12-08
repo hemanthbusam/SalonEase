@@ -1,0 +1,507 @@
+
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}
+Reschedule Appointment | SalonEase
+{% endblock %}
+
+{% block page_heading %}
+Reschedule Appointment
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/admin_reschedule.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+
+    <h2>Reschedule Appointment</h2>
+
+    <p>
+        Select a new date and available time for the customer.
+    </p>
+
+</section>
+
+<div class="reschedule-container">
+
+    <a href="{% url 'dashboard:appointments' %}"
+       class="reschedule-back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Appointments
+
+    </a>
+
+    <section class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Current Appointment</h2>
+
+                <p>{{ appointment.booking_id }}</p>
+
+            </div>
+
+            <span class="status-badge {{ appointment.status }}">
+
+                {{ appointment.get_status_display }}
+
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="current-appointment-grid">
+
+                <div class="reschedule-detail">
+
+                    <span>Customer Name</span>
+
+                    <strong>
+                        {{ appointment.customer.full_name }}
+                    </strong>
+
+                </div>
+
+                <div class="reschedule-detail">
+
+                    <span>Employee</span>
+
+                    <strong>
+                        {{ appointment.stylist.name }}
+                    </strong>
+
+                </div>
+
+                <div class="reschedule-detail">
+
+                    <span>Current Date</span>
+
+                    <strong>
+                        {{ appointment.appointment_date|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+                <div class="reschedule-detail">
+
+                    <span>Current Time</span>
+
+                    <strong>
+
+                        {{ appointment.appointment_time|time:"h:i A" }}
+
+                        -
+
+                        {{ appointment.end_time|time:"h:i A" }}
+
+                    </strong>
+
+                </div>
+
+                <div class="reschedule-detail">
+
+                    <span>Selected Services</span>
+
+                    <strong>
+
+                        {% for service in appointment.services.all %}
+
+                            {{ service.name }}
+
+                            {% if not forloop.last %}, {% endif %}
+
+                        {% empty %}
+
+                            No services found
+
+                        {% endfor %}
+
+                    </strong>
+
+                </div>
+
+                <div class="reschedule-detail">
+
+                    <span>Total Duration</span>
+
+                    <strong>
+                        {{ appointment.total_duration }} minutes
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Select New Date</h2>
+
+                <p>Check employee availability</p>
+
+            </div>
+
+            <i class="fa-regular fa-calendar-days"></i>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="GET"
+                  class="reschedule-date-form"
+                  action="{% url 'dashboard:appointment_reschedule' appointment.booking_id %}">
+
+                <div class="reschedule-field">
+
+                    <label for="newDate">
+                        Appointment Date
+                    </label>
+
+                    <input type="date"
+                           id="newDate"
+                           name="date"
+                           value="{{ selected_date }}"
+                           min="{{ today }}"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="reschedule-primary-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Check Availability
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Available Time Slots</h2>
+
+                <p>
+                    Opening hours: 10:00 AM - 8:00 PM
+                </p>
+
+            </div>
+
+            <i class="fa-regular fa-clock"></i>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if error %}
+
+                <div class="reschedule-error"
+                     role="alert">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+            <div class="selected-date-notice">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                Showing slots for {{ selected_date }}
+
+            </div>
+
+            <form method="POST"
+                  id="adminRescheduleForm"
+                  action="{% url 'dashboard:appointment_reschedule' appointment.booking_id %}">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="date"
+                       value="{{ selected_date }}">
+
+                <div class="reschedule-slot-grid">
+
+                    {% for slot in slots %}
+
+                        <label class="reschedule-slot
+                               {% if not slot.available %}unavailable{% endif %}">
+
+                            <input type="radio"
+                                   name="time"
+                                   value="{{ slot.value }}"
+                                   required
+
+                                   {% if not slot.available %}
+                                       disabled
+                                   {% endif %}
+
+                                   {% if slot.available and selected_time == slot.value %}
+                                       checked
+                                   {% endif %}>
+
+                            <span class="slot-content">
+
+                                <strong>
+                                    {{ slot.label }}
+                                </strong>
+
+                                <small>
+
+                                    {% if slot.is_original %}
+
+                                        Original Slot
+
+                                    {% elif slot.available %}
+
+                                        Available
+
+                                    {% else %}
+
+                                        Unavailable
+
+                                    {% endif %}
+
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    {% empty %}
+
+                        <p>No time slots available.</p>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="reschedule-field reason-field">
+
+                    <label for="rescheduleReason">
+
+                        Reason for Rescheduling (Optional)
+
+                    </label>
+
+                    <textarea id="rescheduleReason"
+                              name="reason"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Enter the reason for rescheduling...">{{ reason }}</textarea>
+
+                </div>
+
+                <div class="reschedule-payment-summary">
+
+                    <div>
+
+                        <span>Original Booking Amount</span>
+
+                        <strong>
+                            ₹{{ appointment.total_amount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Additional Charges</span>
+
+                        <strong>₹0.00</strong>
+
+                    </div>
+
+                    <div class="reschedule-total">
+
+                        <span>Total Amount</span>
+
+                        <strong>
+                            ₹{{ appointment.total_amount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="reschedule-form-actions">
+
+                    <a href="{% url 'dashboard:appointments' %}"
+                       class="reschedule-secondary-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Go Back
+
+                    </a>
+
+                    <button type="submit"
+                            class="reschedule-primary-btn">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        Confirm Reschedule
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById(
+        "adminRescheduleForm"
+    );
+
+    const dateInput = document.getElementById(
+        "newDate"
+    );
+
+    if (!form || !dateInput) {
+        return;
+    }
+
+    const submitButton = form.querySelector(
+        'button[type="submit"]'
+    );
+
+    const confirmedDate = form.querySelector(
+        'input[name="date"]'
+    );
+
+    const originalButtonContent = submitButton.innerHTML;
+
+    const availableSlots = form.querySelectorAll(
+        'input[name="time"]:not(:disabled)'
+    );
+
+    function updateSubmitButton() {
+
+        submitButton.disabled = (
+
+            availableSlots.length === 0 ||
+
+            dateInput.value !== confirmedDate.value
+
+        );
+
+    }
+
+    dateInput.addEventListener(
+        "change",
+        updateSubmitButton
+    );
+
+    updateSubmitButton();
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (dateInput.value !== confirmedDate.value) {
+
+            alert(
+                "Please click Check Availability for the selected date."
+            );
+
+            return;
+
+        }
+
+        const selectedSlot = form.querySelector(
+            'input[name="time"]:checked:not(:disabled)'
+        );
+
+        if (!selectedSlot) {
+
+            alert("Please select an available time slot.");
+
+            return;
+
+        }
+
+        const confirmed = window.confirm(
+
+            "Are you sure you want to reschedule this appointment?" +
+
+            "\n\nNew Date: " + confirmedDate.value +
+
+            "\nNew Time: " + selectedSlot.value +
+
+            "\n\nThe previous time slot will be released."
+
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = `
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            Rescheduling...
+
+        `;
+
+        HTMLFormElement.prototype.submit.call(form);
+
+    });
+
+    window.addEventListener("pageshow", function () {
+
+        submitButton.innerHTML = originalButtonContent;
+
+        updateSubmitButton();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

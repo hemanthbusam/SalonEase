@@ -1,0 +1,703 @@
+
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}
+    Dashboard Overview | SalonEase
+{% endblock %}
+
+{% block page_heading %}
+    Dashboard Overview
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+
+    <h2>
+        Welcome back, {{ admin_name|default:request.user.username }}!
+    </h2>
+
+    <p>
+        Here's what's happening at your salon today.
+    </p>
+
+</section>
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon pink">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+        </div>
+
+        <p class="stat-label">
+            Total Appointments
+        </p>
+
+        <h2 class="stat-value">
+            {{ total_appointments|default_if_none:"0" }}
+        </h2>
+
+        <p class="stat-description">
+            All appointment records
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <p class="stat-label">
+            Total Customers
+        </p>
+
+        <h2 class="stat-value">
+            {{ total_customers|default_if_none:"0" }}
+        </h2>
+
+        <p class="stat-description">
+            Registered customer records
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+
+            <i class="fa-solid fa-user-tie"></i>
+
+        </div>
+
+        <p class="stat-label">
+            Total Employees
+        </p>
+
+        <h2 class="stat-value">
+            {{ total_employees|default_if_none:"0" }}
+        </h2>
+
+        <p class="stat-description">
+            Salon stylists and employees
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+        </div>
+
+        <p class="stat-label">
+            Total Revenue
+        </p>
+
+        <h2 class="stat-value">
+
+            ₹{{ total_revenue|default_if_none:"0"|floatformat:2 }}
+
+        </h2>
+
+        <p class="stat-description">
+            Actual successful payments
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-grid">
+
+    <article class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Weekly Revenue</h2>
+
+                <p>
+                    Revenue performance for the last 7 days
+                </p>
+
+            </div>
+
+            <span class="status-badge completed">
+                Last 7 Days
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="revenue-summary">
+
+                <p>Total Weekly Revenue</p>
+
+                <h2>
+                    ₹{{ weekly_revenue|default_if_none:"0"|floatformat:2 }}
+                </h2>
+
+                <span>
+                    Successful payments only
+                </span>
+
+            </div>
+
+
+            {% if weekly_revenue == 0 %}
+
+                <div class="revenue-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        No successful payments recorded
+                        during the last 7 days.
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="chart-container"
+                 id="revenueChartContainer">
+
+                <div class="empty-state"
+                     id="revenueEmptyState">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <h3>Revenue Overview</h3>
+
+                    <p>
+                        Loading revenue chart...
+                    </p>
+
+                </div>
+
+                <canvas id="revenueChart"
+                        aria-label="Weekly revenue chart"
+                        role="img"
+                        hidden>
+                </canvas>
+
+            </div>
+
+
+            <div class="revenue-legend">
+
+                <span class="revenue-legend-dot"></span>
+
+                <span>Daily Revenue (₹)</span>
+
+            </div>
+
+
+            <details class="revenue-data-details">
+
+                <summary>
+                    View daily revenue data
+                </summary>
+
+                <div class="table-responsive">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+
+                                <th>Revenue</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for value in revenue_values %}
+
+                                <tr>
+
+                                    <td>
+
+                                        {% cycle revenue_labels.0 revenue_labels.1 revenue_labels.2 revenue_labels.3 revenue_labels.4 revenue_labels.5 revenue_labels.6 %}
+
+                                    </td>
+
+                                    <td>
+
+                                        ₹{{ value|floatformat:2 }}
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+
+                                    <td colspan="2">
+
+                                        No revenue data available.
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </article>
+
+
+    <article class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Appointment Overview</h2>
+
+                <p>Appointment status summary</p>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="overview-list">
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot pink"></span>
+
+                        <span>Today's Appointments</span>
+
+                    </div>
+
+                    <strong>
+                        {{ today_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot orange"></span>
+
+                        <span>Pending</span>
+
+                    </div>
+
+                    <strong>
+                        {{ pending_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot green"></span>
+
+                        <span>Confirmed</span>
+
+                    </div>
+
+                    <strong>
+                        {{ confirmed_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot blue"></span>
+
+                        <span>Completed</span>
+
+                    </div>
+
+                    <strong>
+                        {{ completed_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot red"></span>
+
+                        <span>Cancelled</span>
+
+                    </div>
+
+                    <strong>
+                        {{ cancelled_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="overview-item">
+
+                    <div class="overview-label">
+
+                        <span class="overview-dot purple"></span>
+
+                        <span>Rescheduled</span>
+
+                    </div>
+
+                    <strong>
+                        {{ rescheduled_appointments|default_if_none:"0" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h2>Recent Appointments</h2>
+
+            <p>
+                Latest customer appointment records
+            </p>
+
+        </div>
+
+        <a href="#"
+           class="view-all coming-soon"
+           data-module="Appointments"
+           aria-disabled="true">
+
+            View All
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Booking ID</th>
+
+                    <th>Customer</th>
+
+                    <th>Services</th>
+
+                    <th>Employee</th>
+
+                    <th>Date & Time</th>
+
+                    <th>Amount</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in recent_appointments %}
+
+                    <tr>
+
+                        <td>
+                            {{ appointment.booking_id }}
+                        </td>
+
+                        <td>
+
+                            <div class="customer-cell">
+
+                                <div class="customer-avatar">
+
+                                    {{ appointment.customer.full_name|first|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <div class="customer-name">
+
+                                        {{ appointment.customer.full_name }}
+
+                                    </div>
+
+                                    <small class="muted-text">
+
+                                        {{ appointment.customer.phone }}
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            {% for service in appointment.services.all %}
+
+                                {{ service.name }}
+
+                                {% if not forloop.last %}, {% endif %}
+
+                            {% empty %}
+
+                                —
+
+                            {% endfor %}
+
+                        </td>
+
+                        <td>
+
+                            {{ appointment.stylist.name }}
+
+                        </td>
+
+                        <td>
+
+                            {{ appointment.appointment_date|date:"d M Y" }}
+
+                            <br>
+
+                            <small class="muted-text">
+
+                                {{ appointment.appointment_time|time:"h:i A" }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            ₹{{ appointment.total_amount|floatformat:2 }}
+
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge {{ appointment.status }}">
+
+                                {{ appointment.get_status_display }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="empty-state">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <h3>No appointment records displayed</h3>
+
+                                <p>
+                                    Recent appointments will appear here
+                                    when appointment integration is completed.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h2>Quick Actions</h2>
+
+            <p>
+                Quickly access salon management modules
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="quick-actions">
+
+            <a href="#"
+               class="quick-action coming-soon"
+               data-module="Appointments"
+               aria-disabled="true">
+
+                <div class="quick-action-icon pink">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                </div>
+
+                <strong>Manage Appointments</strong>
+
+                <span>View and manage bookings</span>
+
+            </a>
+
+
+            <a href="#"
+               class="quick-action coming-soon"
+               data-module="Services"
+               aria-disabled="true">
+
+                <div class="quick-action-icon blue">
+
+                    <i class="fa-solid fa-scissors"></i>
+
+                </div>
+
+                <strong>Manage Services</strong>
+
+                <span>Add and update services</span>
+
+            </a>
+
+
+            <a href="#"
+               class="quick-action coming-soon"
+               data-module="Employees"
+               aria-disabled="true">
+
+                <div class="quick-action-icon purple">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <strong>Manage Employees</strong>
+
+                <span>Manage salon stylists</span>
+
+            </a>
+
+
+            <a href="#"
+               class="quick-action coming-soon"
+               data-module="Payments"
+               aria-disabled="true">
+
+                <div class="quick-action-icon green">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                </div>
+
+                <strong>Manage Payments</strong>
+
+                <span>View payment records</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    {{ revenue_labels|json_script:"revenue-labels" }}
+
+    {{ revenue_values|json_script:"revenue-values" }}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <script src="{% static 'js/revenue_chart.js' %}?v=1"></script>
+
+{% endblock %}

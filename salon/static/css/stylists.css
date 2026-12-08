@@ -1,0 +1,407 @@
+.stylist-section {
+    margin-bottom: 25px;
+}
+
+.section-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.stylist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.stylist-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.stylist-card:hover {
+    border-color: #df507c;
+    background: #fff8fa;
+    box-shadow: 0 4px 15px rgba(223, 80, 124, 0.10);
+}
+
+.stylist-card.selected {
+    border-color: #df507c;
+    background: #fff0f5;
+    box-shadow: 0 4px 12px rgba(223, 80, 124, 0.15);
+}
+
+.stylist-card:focus-within {
+    outline: 2px solid #df507c;
+    outline-offset: 3px;
+}
+
+.stylist-card input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: #df507c;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.stylist-card .stylist-photo,
+.stylist-card .stylist-placeholder,
+.any-stylist-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #f3c5d5;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.stylist-card .stylist-photo {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    background: #fff0f5;
+    transition: border-color 0.3s ease;
+}
+
+.stylist-card .stylist-placeholder,
+.any-stylist-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe4ed;
+    color: #df507c;
+    font-size: 32px;
+    font-weight: 700;
+    user-select: none;
+}
+
+.stylist-card:hover .stylist-photo,
+.stylist-card:hover .stylist-placeholder,
+.stylist-card.selected .stylist-photo,
+.stylist-card.selected .stylist-placeholder {
+    border-color: #df507c;
+}
+
+.stylist-card .any-stylist-placeholder {
+    background: #ffe1eb;
+    font-size: 36px;
+}
+
+.stylist-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.stylist-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stylist-info p {
+    color: #777;
+    font-size: 14px;
+    margin: 0 0 7px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.stylist-info .stylist-specialization {
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stylist-info .stylist-experience {
+    font-size: 13px;
+    color: #777;
+}
+
+.stylist-info .stylist-rating,
+.stylist-info .rating {
+    color: #b7791f;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.stylist-availability {
+    display: inline-block;
+    color: #15803d;
+    background: #e8f7ed;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.stylist-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.stylist-service-tag {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b83260;
+    border: 1px solid #f5d1de;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.any-stylist-card {
+    border-style: dashed;
+    border-color: #e6a6bb;
+    background: #fffafa;
+}
+
+.any-stylist-card:hover {
+    background: #fff5f8;
+}
+
+.any-stylist-card.selected {
+    border-style: solid;
+    border-color: #df507c;
+    background: #fff0f5;
+}
+
+.no-stylists {
+    background: #fff5f8;
+    border: 1px solid #f3c5d5;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.no-stylists h3 {
+    color: #df507c;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.no-stylists p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.no-stylists .back-btn {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 12px 20px;
+    margin-top: 10px;
+}
+
+#selectedServices,
+#selectedStylist {
+    max-width: 65%;
+    text-align: right;
+    font-weight: 500;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.back-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: 2px solid #df507c;
+    border-radius: 30px;
+    background: white;
+    color: #df507c;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    box-sizing: border-box;
+    transition: background 0.3s ease,
+                color 0.3s ease;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #df507c;
+    color: white;
+}
+
+.back-btn:focus-visible {
+    outline: 2px solid #df507c;
+    outline-offset: 3px;
+}
+
+#loadingStylists[hidden],
+#stylistError[hidden],
+#noStylists[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+
+    .stylist-list {
+        gap: 14px;
+    }
+
+    .stylist-card {
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .stylist-card .stylist-photo,
+    .stylist-card .stylist-placeholder,
+    .any-stylist-icon {
+        width: 80px;
+        height: 80px;
+        border-width: 2px;
+    }
+
+    .stylist-card .stylist-placeholder,
+    .any-stylist-icon {
+        font-size: 27px;
+    }
+
+    .stylist-card .any-stylist-placeholder {
+        font-size: 30px;
+    }
+
+    .stylist-info h3 {
+        font-size: 18px;
+    }
+
+    .stylist-info p,
+    .stylist-info .stylist-specialization {
+        font-size: 13px;
+    }
+
+    .stylist-info .stylist-experience {
+        font-size: 12px;
+    }
+
+    .stylist-info .stylist-rating,
+    .stylist-info .rating {
+        font-size: 13px;
+    }
+
+    .stylist-card input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .back-btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .stylist-list {
+        gap: 12px;
+    }
+
+    .stylist-card {
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .stylist-card .stylist-photo,
+    .stylist-card .stylist-placeholder,
+    .any-stylist-icon {
+        width: 60px;
+        height: 60px;
+        border-width: 2px;
+    }
+
+    .stylist-card .stylist-placeholder,
+    .any-stylist-icon {
+        font-size: 22px;
+    }
+
+    .stylist-card .any-stylist-placeholder {
+        font-size: 25px;
+    }
+
+    .stylist-info h3 {
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .stylist-info p,
+    .stylist-info .stylist-specialization,
+    .stylist-info .stylist-experience,
+    .stylist-info .stylist-rating,
+    .stylist-info .rating {
+        font-size: 12px;
+    }
+
+    .stylist-availability {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    .stylist-services {
+        gap: 5px;
+        margin-top: 8px;
+    }
+
+    .stylist-service-tag {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+    .stylist-card input[type="radio"] {
+        width: 17px;
+        height: 17px;
+    }
+
+    .no-stylists {
+        padding: 22px 15px;
+    }
+
+    .no-stylists h3 {
+        font-size: 17px;
+    }
+
+    .no-stylists p {
+        font-size: 13px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stylist-card,
+    .stylist-card .stylist-photo,
+    .back-btn {
+        transition: none;
+    }
+
+}

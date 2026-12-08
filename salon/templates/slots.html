@@ -1,0 +1,459 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Choose your preferred appointment date and available time slot with SalonEase.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Select Date & Time | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+    <link rel="stylesheet"
+          href="{% static 'css/stylists.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/slots.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'stylists' %}"
+               class="home-link">
+
+                ← Back to Stylist
+
+            </a>
+
+            <a href="/my-booking/"
+               class="my-booking-link">
+
+                My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+
+            Your Beauty Journey
+
+        </span>
+
+        <h1>Select Date & Time</h1>
+
+        <p>
+
+            Choose a convenient date and available time
+            for your salon appointment.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        <div class="progress"
+             role="group"
+             aria-label="Booking progress">
+
+            <div class="step completed"
+                 aria-label="Step 1: Services completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Services</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 2: Stylist completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Stylist</p>
+
+            </div>
+
+            <div class="step active"
+                 aria-current="step">
+
+                <span>3</span>
+
+                <p>Slot</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>4</span>
+
+                <p>Details</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>5</span>
+
+                <p>Payment</p>
+
+            </div>
+
+        </div>
+
+        <section class="date-section">
+
+            <h2>Select Appointment Date</h2>
+
+            <p class="section-description">
+
+                Choose a date for your salon appointment.
+
+            </p>
+
+            <div class="calendar">
+
+                <div class="calendar-header">
+
+                    <button type="button"
+                            id="prevMonth"
+                            aria-label="Previous month">
+
+                        ❮
+
+                    </button>
+
+                    <h3 id="monthYear"
+                        aria-live="polite">
+                    </h3>
+
+                    <button type="button"
+                            id="nextMonth"
+                            aria-label="Next month">
+
+                        ❯
+
+                    </button>
+
+                </div>
+
+                <div class="calendar-weekdays">
+
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+
+                </div>
+
+                <div class="calendar-days"
+                     id="calendarDays">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="time-section">
+
+            <h2>Select Available Time</h2>
+
+            <p class="working-hours"
+               id="workingHours">
+
+                Salon Working Hours: 10:00 AM – 8:00 PM
+
+            </p>
+
+            <div class="slot-legend">
+
+                <div>
+
+                    <span class="legend available"
+                          aria-hidden="true">
+                    </span>
+
+                    Available
+
+                </div>
+
+                <div>
+
+                    <span class="legend selected"
+                          aria-hidden="true">
+                    </span>
+
+                    Selected
+
+                </div>
+
+                <div>
+
+                    <span class="legend booked"
+                          aria-hidden="true">
+                    </span>
+
+                    Unavailable
+
+                </div>
+
+            </div>
+
+            <div id="selectDateNotice"
+                 class="slot-notice">
+
+                Please select an appointment date to view
+                available time slots.
+
+            </div>
+
+            <div id="loadingSlots"
+                 class="loading-state"
+                 role="status"
+                 hidden>
+
+                <div class="loading-spinner"
+                     aria-hidden="true">
+                </div>
+
+                <p>Checking appointment availability...</p>
+
+            </div>
+
+            <div id="slotError"
+                 class="service-error"
+                 role="alert"
+                 hidden>
+
+                <p id="slotErrorMessage"></p>
+
+                <button type="button"
+                        id="retryBtn">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+            <div id="noSlots"
+                 class="no-slots"
+                 role="status"
+                 hidden>
+
+                <h3>No Available Time Slots</h3>
+
+                <p>
+
+                    No suitable appointment slots are available
+                    on this date.
+
+                </p>
+
+                <p>
+
+                    Please select another date.
+
+                </p>
+
+            </div>
+
+            <div id="slotContent" hidden>
+
+                <div class="slot-group">
+
+                    <h3>Morning</h3>
+
+                    <div class="time-slots"
+                         id="morningSlots">
+
+                    </div>
+
+                </div>
+
+                <div class="slot-group">
+
+                    <h3>Afternoon</h3>
+
+                    <div class="time-slots"
+                         id="afternoonSlots">
+
+                    </div>
+
+                </div>
+
+                <div class="slot-group">
+
+                    <h3>Evening</h3>
+
+                    <div class="time-slots"
+                         id="eveningSlots">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="slotMessage"
+               role="status">
+            </p>
+
+            <div class="availability-notice">
+
+                <p>
+
+                    Time slots are checked against existing
+                    appointments and your selected service duration.
+
+                </p>
+
+                <p>
+
+                    Your appointment is reserved only after
+                    successful booking confirmation.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="summary">
+
+            <h2>Booking Summary</h2>
+
+            <div class="summary-row">
+
+                <span>Selected Services</span>
+
+                <span id="selectedServices">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Selected Stylist</span>
+
+                <span id="selectedStylist">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Selected Date</span>
+
+                <span id="selectedDate">
+
+                    Not Selected
+
+                </span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Selected Time</span>
+
+                <span id="selectedTime">
+
+                    Not Selected
+
+                </span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Estimated End Time</span>
+
+                <span id="estimatedEndTime">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Total Duration</span>
+
+                <span id="totalDuration">
+
+                    0 minutes
+
+                </span>
+
+            </div>
+
+            <div class="summary-row total">
+
+                <span>Total Amount</span>
+
+                <strong id="totalPrice">₹0</strong>
+
+            </div>
+
+            <button type="button"
+                    id="continueBtn"
+                    disabled>
+
+                Continue to Customer Details →
+
+            </button>
+
+            <a href="{% url 'stylists' %}"
+               class="back-btn">
+
+                ← Back to Stylist
+
+            </a>
+
+            <p id="message"
+               role="status">
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/slots.js' %}?v=3"></script>
+
+</body>
+
+</html>

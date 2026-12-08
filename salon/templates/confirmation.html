@@ -1,0 +1,514 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="View your SalonEase booking confirmation, appointment details, payment information and booking reference ID.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Booking Confirmation | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+    <link rel="stylesheet"
+          href="{% static 'css/stylists.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/confirmation.css' %}?v=8">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'home' %}"
+               class="home-link">
+
+                ← Back to Home
+
+            </a>
+
+            <a href="{% url 'my_booking' %}"
+               class="my-booking-link">
+
+                My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+
+            Your Beauty Journey
+
+        </span>
+
+        <h1>Booking Confirmation</h1>
+
+        <p>
+
+            View your appointment information,
+            payment details and manage your salon booking.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        <section id="loadingBooking"
+                 class="loading-state"
+                 role="status">
+
+            <div class="loading-spinner"
+                 aria-hidden="true">
+            </div>
+
+            <h3>Retrieving Your Booking...</h3>
+
+            <p>
+
+                Please wait while we verify your appointment.
+
+            </p>
+
+        </section>
+
+        <section id="bookingError"
+                 class="service-error"
+                 role="alert"
+                 hidden>
+
+            <h2>Unable to Retrieve Booking</h2>
+
+            <p id="bookingErrorMessage"></p>
+
+            <button type="button"
+                    id="retryBtn">
+
+                Try Again
+
+            </button>
+
+            <a href="{% url 'home' %}"
+               class="back-btn">
+
+                Back to Home
+
+            </a>
+
+        </section>
+
+        <div id="bookingContent" hidden>
+
+            <div class="progress"
+                 role="group"
+                 aria-label="Booking progress completed">
+
+                <div class="step completed"
+                     aria-label="Step 1: Services completed">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <p>Services</p>
+
+                </div>
+
+                <div class="step completed"
+                     aria-label="Step 2: Stylist completed">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <p>Stylist</p>
+
+                </div>
+
+                <div class="step completed"
+                     aria-label="Step 3: Slot completed">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <p>Slot</p>
+
+                </div>
+
+                <div class="step completed"
+                     aria-label="Step 4: Details completed">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <p>Details</p>
+
+                </div>
+
+                <div class="step completed"
+                     aria-label="Step 5: Payment step completed">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <p>Payment</p>
+
+                </div>
+
+            </div>
+
+            <section class="success-section">
+
+                <div class="success-icon"
+                     id="bookingStatusIcon"
+                     aria-hidden="true">
+
+                    ✓
+
+                </div>
+
+                <h2 id="confirmationTitle">
+
+                    Booking Successful!
+
+                </h2>
+
+                <p id="confirmationMessage">
+
+                    Your appointment has been successfully booked.
+
+                </p>
+
+                <div class="booking-reference">
+
+                    <p>Booking Reference ID</p>
+
+                    <strong id="bookingId">-</strong>
+
+                </div>
+
+                <div class="booking-status">
+
+                    Booking Status:
+
+                    <span id="bookingStatus">-</span>
+
+                </div>
+
+                <p class="booking-created">
+
+                    Booked on:
+
+                    <span id="bookingCreated">-</span>
+
+                </p>
+
+            </section>
+
+            <section class="customer-summary summary">
+
+                <h2>Customer Information</h2>
+
+                <div class="summary-row">
+
+                    <span>Full Name</span>
+
+                    <span id="customerName">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Email Address</span>
+
+                    <span id="customerEmail">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Mobile Number</span>
+
+                    <span id="customerPhone">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Special Requests</span>
+
+                    <span id="customerSuggestions">-</span>
+
+                </div>
+
+            </section>
+
+            <section class="appointment-summary summary">
+
+                <h2>Appointment Details</h2>
+
+                <div class="summary-row">
+
+                    <span>Selected Services</span>
+
+                    <span id="selectedServices">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Assigned Stylist</span>
+
+                    <span id="selectedStylist">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Appointment Date</span>
+
+                    <span id="selectedDate">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Starting Time</span>
+
+                    <span id="selectedTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Ending Time</span>
+
+                    <span id="selectedEndTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Total Duration</span>
+
+                    <span id="totalDuration">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Salon Working Hours</span>
+
+                    <span>10:00 AM - 8:00 PM</span>
+
+                </div>
+
+            </section>
+
+            <section class="payment-summary summary">
+
+                <h2>Payment Information</h2>
+
+                <div class="summary-row">
+
+                    <span>Service Amount</span>
+
+                    <span id="serviceAmount">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Booking Fee</span>
+
+                    <span id="bookingFee">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Payment Method</span>
+
+                    <span id="paymentMethod">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Payment Status</span>
+
+                    <span id="paymentStatus">-</span>
+
+                </div>
+
+                <div class="summary-row total">
+
+                    <span>Total Appointment Amount</span>
+
+                    <strong id="totalPrice">₹0</strong>
+
+                </div>
+
+                <div id="paymentNotice"
+                     class="payment-notice"
+                     role="status"
+                     hidden>
+
+                </div>
+
+            </section>
+
+            <section class="appointment-instructions"
+                     id="appointmentInstructions">
+
+                <h2>Appointment Instructions</h2>
+
+                <ul>
+
+                    <li>
+
+                        Please arrive 10 minutes before
+                        your appointment.
+
+                    </li>
+
+                    <li>
+
+                        Keep your booking reference ID available.
+
+                    </li>
+
+                    <li>
+
+                        Inform the salon about any
+                        special requirements.
+
+                    </li>
+
+                    <li>
+
+                        If you cannot attend, cancel your appointment
+                        before its scheduled starting time.
+
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <section class="booking-actions">
+
+                <h2>Manage Your Appointment</h2>
+
+                <button type="button"
+                        id="downloadReceiptBtn"
+                        class="action-btn"
+                        disabled>
+
+                    Download Booking Receipt
+
+                </button>
+
+                <button type="button"
+                        id="viewBookingBtn"
+                        class="action-btn"
+                        disabled>
+
+                    View My Booking
+
+                </button>
+
+                <button type="button"
+                        id="rescheduleBtn"
+                        class="action-btn"
+                        disabled>
+
+                    Reschedule Appointment
+
+                </button>
+
+                <button type="button"
+                        id="cancelBtn"
+                        class="action-btn cancel-btn"
+                        disabled>
+
+                    Cancel Appointment
+
+                </button>
+
+                <p id="managementNotice"
+                   role="status">
+
+                    You can view or cancel eligible appointments
+                    from the My Booking page.
+                    Rescheduling will be enabled soon.
+
+                </p>
+
+                <a href="{% url 'home' %}"
+                   class="back-btn">
+
+                    ← Back to Home
+
+                </a>
+
+                <p id="message"
+                   role="status">
+                </p>
+
+            </section>
+
+            <section class="thank-you-section">
+
+                <h2>Thank You for Choosing SalonEase!</h2>
+
+                <p>
+
+                    Thank you for using our salon booking service.
+
+                </p>
+
+                <p id="demoPaymentDisclaimer" hidden>
+
+                    Online payments are currently simulated.
+                    No real money has been deducted.
+
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/confirmation.js' %}?v=11"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,859 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Reschedule your SalonEase appointment by selecting a new available date and time.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Reschedule Appointment | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+    <link rel="stylesheet"
+          href="{% static 'css/stylists.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/slots.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/reschedule.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'home' %}"
+               class="home-link">
+
+                ← Back to Home
+
+            </a>
+
+            <a href="{% url 'my_booking' %}"
+               class="my-booking-link"
+               id="headerBackBtn">
+
+                Back to My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+
+            Your Beauty Journey
+
+        </span>
+
+        <h1>Reschedule Appointment</h1>
+
+        <p>
+
+            Choose a new date and available time
+            that suits your schedule.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        {% csrf_token %}
+
+        <section id="loadingBooking"
+                 class="loading-state"
+                 role="status">
+
+            <div class="loading-spinner"
+                 aria-hidden="true">
+            </div>
+
+            <h3>Retrieving Your Appointment...</h3>
+
+            <p>
+
+                Please wait while we load your booking details.
+
+            </p>
+
+        </section>
+
+        <section id="bookingError"
+                 class="service-error"
+                 role="alert"
+                 hidden>
+
+            <h2>Unable to Retrieve Appointment</h2>
+
+            <p id="bookingErrorMessage"></p>
+
+            <button type="button"
+                    id="retryBookingBtn">
+
+                Try Again
+
+            </button>
+
+            <a href="{% url 'my_booking' %}"
+               class="back-btn">
+
+                Back to My Booking
+
+            </a>
+
+        </section>
+
+        <section id="emptyBooking"
+                 class="empty-booking"
+                 role="status"
+                 hidden>
+
+            <div class="empty-icon"
+                 aria-hidden="true">
+
+                📅
+
+            </div>
+
+            <h2>No Appointment Found</h2>
+
+            <p>
+
+                No accessible appointment was found
+                in your current session.
+
+            </p>
+
+            <a href="{% url 'services' %}"
+               class="back-btn">
+
+                Book an Appointment
+
+            </a>
+
+            <a href="{% url 'home' %}"
+               class="back-btn">
+
+                Back to Home
+
+            </a>
+
+        </section>
+
+        <section id="ineligibleBooking"
+                 class="service-error"
+                 role="alert"
+                 hidden>
+
+            <h2>Rescheduling Unavailable</h2>
+
+            <p id="ineligibleMessage"></p>
+
+            <a href="{% url 'my_booking' %}"
+               id="ineligibleBackBtn"
+               class="back-btn">
+
+                Back to My Booking
+
+            </a>
+
+        </section>
+
+        <div id="rescheduleContent" hidden>
+
+            <section class="current-booking summary">
+
+                <h2>Current Appointment</h2>
+
+                <div class="summary-row">
+
+                    <span>Booking Reference ID</span>
+
+                    <strong id="bookingId">-</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Booking Status</span>
+
+                    <span id="bookingStatus">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Customer Name</span>
+
+                    <span id="customerName">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Selected Services</span>
+
+                    <span id="selectedServices">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Assigned Stylist</span>
+
+                    <span id="selectedStylist">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Current Date</span>
+
+                    <span id="currentDate">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Current Starting Time</span>
+
+                    <span id="currentTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Current Ending Time</span>
+
+                    <span id="currentEndTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Total Duration</span>
+
+                    <span id="totalDuration">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Payment Method</span>
+
+                    <span id="paymentMethod">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Payment Status</span>
+
+                    <span id="paymentStatus">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Previous Reschedules</span>
+
+                    <span id="rescheduleCount">0</span>
+
+                </div>
+
+                <div class="summary-row total">
+
+                    <span>Original Appointment Amount</span>
+
+                    <strong id="currentAmount">₹0</strong>
+
+                </div>
+
+            </section>
+
+            <section class="reschedule-notice">
+
+                <h3>Rescheduling Information</h3>
+
+                <p>
+
+                    You can change your appointment date and time
+                    without changing your selected services or stylist.
+
+                </p>
+
+                <p>
+
+                    Your existing appointment will remain reserved
+                    until your new appointment time is successfully
+                    confirmed.
+
+                </p>
+
+                <p>
+
+                    No additional rescheduling charges are currently
+                    applicable.
+
+                </p>
+
+            </section>
+
+            <section class="date-section">
+
+                <h2>Select New Appointment Date</h2>
+
+                <p class="section-description">
+
+                    Choose a new date for your salon appointment.
+
+                </p>
+
+                <div class="calendar">
+
+                    <div class="calendar-header">
+
+                        <button type="button"
+                                id="prevMonth"
+                                aria-label="Previous month">
+
+                            ❮
+
+                        </button>
+
+                        <h3 id="monthYear"
+                            aria-live="polite">
+
+                            -
+
+                        </h3>
+
+                        <button type="button"
+                                id="nextMonth"
+                                aria-label="Next month">
+
+                            ❯
+
+                        </button>
+
+                    </div>
+
+                    <div class="calendar-weekdays">
+
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+
+                    </div>
+
+                    <div class="calendar-days"
+                         id="calendarDays">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="time-section">
+
+                <h2>Select New Appointment Time</h2>
+
+                <p class="working-hours"
+                   id="workingHours">
+
+                    Salon Working Hours: 10:00 AM - 8:00 PM
+
+                </p>
+
+                <div id="selectDateNotice"
+                     class="slot-notice">
+
+                    Please select a date to view available time slots.
+
+                </div>
+
+                <div id="loadingSlots"
+                     class="loading-state"
+                     role="status"
+                     hidden>
+
+                    <div class="loading-spinner"
+                         aria-hidden="true">
+
+                    </div>
+
+                    <h3>Checking Slot Availability...</h3>
+
+                    <p>
+
+                        Retrieving available time slots
+                        from the database.
+
+                    </p>
+
+                </div>
+
+                <div id="slotError"
+                     class="service-error"
+                     role="alert"
+                     hidden>
+
+                    <h3>Unable to Load Time Slots</h3>
+
+                    <p id="slotErrorMessage"></p>
+
+                    <button type="button"
+                            id="retrySlotsBtn">
+
+                        Try Again
+
+                    </button>
+
+                </div>
+
+                <div id="noSlots"
+                     class="no-slots"
+                     role="status"
+                     hidden>
+
+                    <h3>No Available Time Slots</h3>
+
+                    <p>
+
+                        Your stylist has no suitable available
+                        time slots on this date.
+                        Please select another date.
+
+                    </p>
+
+                </div>
+
+                <div id="slotContent" hidden>
+
+                    <div class="slot-group">
+
+                        <h3>Morning Slots</h3>
+
+                        <div class="time-slots"
+                             id="morningSlots">
+
+                        </div>
+
+                    </div>
+
+                    <div class="slot-group">
+
+                        <h3>Afternoon Slots</h3>
+
+                        <div class="time-slots"
+                             id="afternoonSlots">
+
+                        </div>
+
+                    </div>
+
+                    <div class="slot-group">
+
+                        <h3>Evening Slots</h3>
+
+                        <div class="time-slots"
+                             id="eveningSlots">
+
+                        </div>
+
+                    </div>
+
+                    <div class="slot-legend">
+
+                        <div class="legend available">
+
+                            <span aria-hidden="true"></span>
+
+                            Available
+
+                        </div>
+
+                        <div class="legend selected">
+
+                            <span aria-hidden="true"></span>
+
+                            Selected
+
+                        </div>
+
+                        <div class="legend booked">
+
+                            <span aria-hidden="true"></span>
+
+                            Unavailable
+
+                        </div>
+
+                        <div class="legend original">
+
+                            <span aria-hidden="true"></span>
+
+                            Original Slot
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p id="slotMessage"
+                   role="status"
+                   aria-live="polite">
+
+                </p>
+
+                <div class="availability-notice">
+
+                    Time slots are subject to availability.
+
+                    Your new time slot will only be reserved
+                    after successful rescheduling.
+
+                </div>
+
+            </section>
+
+            <section class="reschedule-reason">
+
+                <h2>Reason for Rescheduling</h2>
+
+                <p class="section-description">
+
+                    Let us know why you want to change your
+                    appointment. This field is optional.
+
+                </p>
+
+                <label for="rescheduleReason">
+
+                    Reason
+
+                </label>
+
+                <textarea id="rescheduleReason"
+                          name="reason"
+                          rows="4"
+                          maxlength="1000"
+                          aria-describedby="reasonCharacterCount"
+                          placeholder="Enter your reason for rescheduling..."></textarea>
+
+                <p class="character-count">
+
+                    <span id="reasonCharacterCount">0</span>/1000 characters
+
+                </p>
+
+            </section>
+
+            <section class="summary reschedule-summary">
+
+                <h2>Rescheduling Summary</h2>
+
+                <h3 class="summary-subheading">
+
+                    Previous Appointment
+
+                </h3>
+
+                <div class="summary-row">
+
+                    <span>Previous Date</span>
+
+                    <span id="previousDate">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Previous Time</span>
+
+                    <span id="previousTime">-</span>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <h3 class="summary-subheading">
+
+                    New Appointment
+
+                </h3>
+
+                <div class="summary-row">
+
+                    <span>New Date</span>
+
+                    <strong id="newDate">Not selected</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>New Starting Time</span>
+
+                    <strong id="newTime">Not selected</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Estimated Ending Time</span>
+
+                    <span id="newEndTime">-</span>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+
+                    <span>Rescheduling Fee</span>
+
+                    <span id="rescheduleFee">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Additional Charges</span>
+
+                    <span id="additionalCharges">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Original Appointment Amount</span>
+
+                    <span id="originalAmount">₹0</span>
+
+                </div>
+
+                <div class="summary-row total">
+
+                    <span>Additional Amount Payable</span>
+
+                    <strong id="amountPayable">₹0</strong>
+
+                </div>
+
+                <div id="rescheduleLoading"
+                     class="loading-state"
+                     role="status"
+                     hidden>
+
+                    <div class="loading-spinner"
+                         aria-hidden="true">
+
+                    </div>
+
+                    <h3>Rescheduling Your Appointment...</h3>
+
+                    <p>
+
+                        Please wait while we update your appointment.
+
+                    </p>
+
+                </div>
+
+                <div id="rescheduleError"
+                     class="service-error"
+                     role="alert"
+                     hidden>
+
+                    <h3>Unable to Reschedule Appointment</h3>
+
+                    <p id="rescheduleErrorMessage"></p>
+
+                    <button type="button"
+                            id="refreshSlotsBtn"
+                            hidden>
+
+                        Refresh Available Slots
+
+                    </button>
+
+                    <a href="{% url 'my_booking' %}"
+                       id="checkBookingBtn"
+                       class="back-btn"
+                       hidden>
+
+                        Check My Booking
+
+                    </a>
+
+                </div>
+
+                <button type="button"
+                        id="continueBtn"
+                        disabled>
+
+                    Confirm Rescheduling
+
+                </button>
+
+                <a href="{% url 'my_booking' %}"
+                   id="backToBookingBtn"
+                   class="back-btn">
+
+                    ← Back to My Booking
+
+                </a>
+
+                <p id="message"
+                   role="status"
+                   aria-live="polite">
+
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <dialog id="rescheduleModal"
+            class="reschedule-modal"
+            aria-labelledby="rescheduleModalTitle"
+            aria-describedby="rescheduleModalDescription">
+
+        <div class="modal-content">
+
+            <div class="modal-icon"
+                 aria-hidden="true">
+
+                📅
+
+            </div>
+
+            <h2 id="rescheduleModalTitle">
+
+                Confirm Rescheduling?
+
+            </h2>
+
+            <p id="rescheduleModalDescription">
+
+                Are you sure you want to change
+                your salon appointment?
+
+            </p>
+
+            <div class="modal-summary">
+
+                <div class="summary-row">
+
+                    <span>New Date</span>
+
+                    <strong id="modalNewDate">-</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>New Time</span>
+
+                    <strong id="modalNewTime">-</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Estimated Ending Time</span>
+
+                    <strong id="modalNewEndTime">-</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Additional Charges</span>
+
+                    <strong id="modalAdditionalCharges">₹0</strong>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Your previous time slot will be released
+                after successful rescheduling.
+
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="keepAppointmentBtn"
+                        class="back-btn"
+                        autofocus>
+
+                    Keep Current Appointment
+
+                </button>
+
+                <button type="button"
+                        id="confirmRescheduleBtn"
+                        class="action-btn"
+                        disabled>
+
+                    Yes, Reschedule Appointment
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/reschedule.js' %}?v=3"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Choose your favourite beauty and grooming services and book your salon appointment with SalonEase.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Select Services | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'home' %}"
+               class="home-link">
+
+                ← Back to Home
+
+            </a>
+
+            <a href="/my-booking/"
+               class="my-booking-link">
+
+                My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+            Your Beauty Journey
+        </span>
+
+        <h1>Select Your Services</h1>
+
+        <p>
+
+            Choose your favourite salon services
+            and customise your appointment.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        <div class="progress"
+             role="group"
+             aria-label="Booking progress">
+
+            <div class="step active"
+                 aria-current="step">
+
+                <span>1</span>
+
+                <p>Services</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>2</span>
+
+                <p>Stylist</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>3</span>
+
+                <p>Slot</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>4</span>
+
+                <p>Details</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>5</span>
+
+                <p>Payment</p>
+
+            </div>
+
+        </div>
+
+        <section class="services-section">
+
+            <h2>Available Services</h2>
+
+            <p class="section-description">
+
+                You can select multiple services
+                for your appointment.
+
+            </p>
+
+            <div id="loadingServices"
+                 class="loading-state"
+                 role="status">
+
+                <div class="loading-spinner"
+                     aria-hidden="true">
+                </div>
+
+                <p>Loading salon services...</p>
+
+            </div>
+
+            <div id="serviceError"
+                 class="service-error"
+                 role="alert"
+                 hidden>
+
+                <p id="serviceErrorMessage"></p>
+
+                <button type="button"
+                        id="retryBtn">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+            <div class="service-list"
+                 id="serviceList">
+
+            </div>
+
+        </section>
+
+        <section class="summary">
+
+            <h2>Booking Summary</h2>
+
+            <div class="summary-row">
+
+                <span>Selected Services</span>
+
+                <span id="serviceCount">0</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Total Duration</span>
+
+                <span id="totalDuration">
+                    0 minutes
+                </span>
+
+            </div>
+
+            <div class="summary-row total">
+
+                <span>Total Amount</span>
+
+                <strong id="totalPrice">₹0</strong>
+
+            </div>
+
+            <button type="button"
+                    id="continueBtn"
+                    disabled>
+
+                Continue to Stylist Selection →
+
+            </button>
+
+            <p id="message"
+               role="status">
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/services.js' %}?v=3"></script>
+
+</body>
+</html>

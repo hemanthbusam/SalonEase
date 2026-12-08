@@ -1,0 +1,800 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}
+Service Management | SalonEase
+{% endblock %}
+
+{% block page_heading %}
+Service Management
+{% endblock %}
+
+{% block extra_css %}
+
+{{ block.super }}
+
+<link rel="stylesheet"
+      href="{% static 'css/admin_services.css' %}?v=3">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="service-page-heading">
+
+    <div>
+
+        <h2>Service Management</h2>
+
+        <p>
+            Manage your salon services, prices and duration.
+        </p>
+
+    </div>
+
+    <button type="button"
+            class="service-btn primary-btn"
+            id="addServiceBtn">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add New Service
+
+    </button>
+
+</section>
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon pink">
+
+            <i class="fa-solid fa-scissors"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <p class="stat-label">Total Services</p>
+
+            <h3 class="stat-value">
+                {{ total_services|default:"0" }}
+            </h3>
+
+            <p class="stat-description">
+                All salon services
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <p class="stat-label">Active Services</p>
+
+            <h3 class="stat-value">
+                {{ active_services|default:"0" }}
+            </h3>
+
+            <p class="stat-description">
+                Enabled services
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon red">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <p class="stat-label">Inactive Services</p>
+
+            <h3 class="stat-value">
+                {{ inactive_services|default:"0" }}
+            </h3>
+
+            <p class="stat-description">
+                Currently unavailable
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <p class="stat-label">Average Price</p>
+
+            <h3 class="stat-value">
+                ₹{{ average_price|default:"0"|floatformat:2 }}
+            </h3>
+
+            <p class="stat-description">
+                Average service cost
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-card service-filter-card">
+
+    <div class="card-header">
+
+        <h3>
+            <i class="fa-solid fa-filter"></i>
+            Search and Filter Services
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="GET"
+              action="{% url 'dashboard:services' %}"
+              id="serviceFilterForm"
+              class="service-filter-form">
+
+            <div class="service-filter-grid">
+
+                <div class="service-field">
+
+                    <label for="serviceSearch">
+                        Search Services
+                    </label>
+
+                    <div class="service-search-wrapper">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="search"
+                               id="serviceSearch"
+                               name="search"
+                               value="{{ search }}"
+                               maxlength="150"
+                               placeholder="Search by service name...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="service-field">
+
+                    <label for="serviceStatus">
+                        Service Status
+                    </label>
+
+                    <select id="serviceStatus"
+                            name="status">
+
+                        <option value="">
+                            All Statuses
+                        </option>
+
+                        <option value="active"
+                            {% if selected_status == "active" %}
+                                selected
+                            {% endif %}>
+                            Active
+                        </option>
+
+                        <option value="inactive"
+                            {% if selected_status == "inactive" %}
+                                selected
+                            {% endif %}>
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="service-field">
+
+                    <label for="serviceSort">
+                        Sort By
+                    </label>
+
+                    <select id="serviceSort"
+                            name="sort">
+
+                        <option value="newest"
+                            {% if selected_sort == "newest" %}
+                                selected
+                            {% endif %}>
+                            Newest First
+                        </option>
+
+                        <option value="oldest"
+                            {% if selected_sort == "oldest" %}
+                                selected
+                            {% endif %}>
+                            Oldest First
+                        </option>
+
+                        <option value="name"
+                            {% if selected_sort == "name" %}
+                                selected
+                            {% endif %}>
+                            Name (A-Z)
+                        </option>
+
+                        <option value="price_low"
+                            {% if selected_sort == "price_low" %}
+                                selected
+                            {% endif %}>
+                            Price: Low to High
+                        </option>
+
+                        <option value="price_high"
+                            {% if selected_sort == "price_high" %}
+                                selected
+                            {% endif %}>
+                            Price: High to Low
+                        </option>
+
+                        <option value="duration"
+                            {% if selected_sort == "duration" %}
+                                selected
+                            {% endif %}>
+                            Duration
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-filter-actions">
+
+                <button type="submit"
+                        class="service-btn primary-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Apply Filters
+
+                </button>
+
+                <a href="{% url 'dashboard:services' %}"
+                   class="service-btn secondary-btn">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-card service-list-card">
+
+    <div class="card-header">
+
+        <h3>All Services</h3>
+
+        <span class="service-record-count">
+
+            {{ services|length }}
+            service{{ services|length|pluralize }}
+
+        </span>
+
+    </div>
+
+
+    <div class="card-body">
+
+        {% if services %}
+
+        <div class="admin-service-grid">
+
+            {% for service in services %}
+
+            <article class="admin-service-card">
+
+                <div class="admin-service-image">
+
+                    {% if service.image %}
+
+                    <img src="{% static service.image %}"
+                         alt="{{ service.name }}"
+                         loading="lazy">
+
+                    {% else %}
+
+                    <div class="service-image-placeholder">
+
+                        <i class="fa-solid fa-scissors"></i>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if service.is_active %}
+
+                    <span class="service-status active">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Active
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="service-status inactive">
+
+                        <i class="fa-solid fa-circle-xmark"></i>
+
+                        Inactive
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="admin-service-content">
+
+                    <h3>{{ service.name }}</h3>
+
+                    <p class="service-description">
+
+                        {{ service.description|default:"No description available."|truncatechars:120 }}
+
+                    </p>
+
+
+                    <div class="service-price-duration">
+
+                        <div class="admin-service-price">
+
+                            ₹{{ service.price|floatformat:2 }}
+
+                        </div>
+
+                        <div class="admin-service-duration">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            {{ service.duration }} min
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-created-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        Added {{ service.created_at|date:"d M Y" }}
+
+                    </div>
+
+
+                    <div class="admin-service-actions">
+
+                        <button type="button"
+                                class="service-btn view-service-btn"
+                                data-service-id="{{ service.id }}"
+                                data-details-url="{% url 'dashboard:service_details' service.id %}">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                            View
+
+                        </button>
+
+
+                        <button type="button"
+                                class="service-btn edit-service-btn"
+                                data-service-id="{{ service.id }}"
+                                data-details-url="{% url 'dashboard:service_details' service.id %}"
+                                data-update-url="{% url 'dashboard:service_update' service.id %}">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+
+                            Edit
+
+                        </button>
+
+
+                        <button type="button"
+                                class="service-toggle-btn {% if service.is_active %}active{% endif %}"
+                                data-service-id="{{ service.id }}"
+                                aria-label="Change availability of {{ service.name }}"
+                                aria-pressed="{{ service.is_active|yesno:'true,false' }}"
+                                title="Change service status"
+                                disabled>
+
+                            {% if service.is_active %}
+
+                            <i class="fa-solid fa-toggle-on"></i>
+
+                            {% else %}
+
+                            <i class="fa-solid fa-toggle-off"></i>
+
+                            {% endif %}
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state service-empty-state">
+
+            <i class="fa-solid fa-scissors"></i>
+
+            {% if search or selected_status %}
+
+            <h3>No Matching Services Found</h3>
+
+            <p>
+                Try changing your search or filter options.
+            </p>
+
+            <a href="{% url 'dashboard:services' %}"
+               class="service-btn secondary-btn">
+
+                Reset Filters
+
+            </a>
+
+            {% else %}
+
+            <h3>No Services Found</h3>
+
+            <p>
+                Click Add New Service to create your first service.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<dialog id="serviceFormModal"
+        class="service-modal"
+        aria-labelledby="serviceFormTitle">
+
+    <div class="service-modal-content">
+
+        <div class="service-modal-header">
+
+            <h2 id="serviceFormTitle">
+
+                Add New Service
+
+            </h2>
+
+            <button type="button"
+                    class="service-modal-close"
+                    data-close-modal="serviceFormModal"
+                    aria-label="Close service form">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="serviceForm"
+              method="POST"
+              action="{% url 'dashboard:service_add' %}"
+              data-add-url="{% url 'dashboard:service_add' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   id="editServiceId"
+                   name="service_id"
+                   value="">
+
+
+            <div class="service-modal-body">
+
+                <div class="service-form-grid">
+
+                    <div class="service-field full-width">
+
+                        <label for="serviceName">
+
+                            Service Name *
+
+                        </label>
+
+                        <input type="text"
+                               id="serviceName"
+                               name="name"
+                               placeholder="Enter service name"
+                               minlength="2"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+
+                    <div class="service-field full-width">
+
+                        <label for="serviceDescription">
+
+                            Description
+
+                        </label>
+
+                        <textarea id="serviceDescription"
+                                  name="description"
+                                  rows="4"
+                                  maxlength="2000"
+                                  placeholder="Enter service description"></textarea>
+
+                    </div>
+
+
+                    <div class="service-field">
+
+                        <label for="servicePrice">
+
+                            Price (₹) *
+
+                        </label>
+
+                        <input type="number"
+                               id="servicePrice"
+                               name="price"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter price"
+                               required>
+
+                    </div>
+
+
+                    <div class="service-field">
+
+                        <label for="serviceDuration">
+
+                            Duration (Minutes) *
+
+                        </label>
+
+                        <input type="number"
+                               id="serviceDuration"
+                               name="duration"
+                               min="1"
+                               max="600"
+                               step="1"
+                               placeholder="Enter duration"
+                               required>
+
+                    </div>
+
+
+                    <div class="service-field full-width">
+
+                        <label for="serviceImage">
+
+                            Service Image
+
+                        </label>
+
+                        <div class="service-image-upload">
+
+                            <div id="serviceImagePreview"
+                                 class="service-image-preview">
+
+                                <i class="fa-regular fa-image"></i>
+
+                                <p>Image preview</p>
+
+                            </div>
+
+                            <input type="file"
+                                   id="serviceImage"
+                                   name="image"
+                                   accept="image/jpeg,image/png,image/webp"
+                                   disabled>
+
+                            <small>
+
+                                Image uploading will be available
+                                in the upcoming step.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-field full-width">
+
+                        <label class="service-checkbox-label">
+
+                            <input type="checkbox"
+                                   id="serviceIsActive"
+                                   name="is_active"
+                                   value="true"
+                                   checked>
+
+                            Make this service active
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div id="serviceFormError"
+                     class="service-form-error"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-modal-footer">
+
+                <button type="button"
+                        class="service-btn secondary-btn"
+                        data-close-modal="serviceFormModal">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit"
+                        id="saveServiceBtn"
+                        class="service-btn primary-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Service
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<dialog id="serviceDetailsModal"
+        class="service-modal"
+        aria-labelledby="serviceDetailsTitle">
+
+    <div class="service-modal-content">
+
+        <div class="service-modal-header">
+
+            <h2 id="serviceDetailsTitle">
+
+                Service Details
+
+            </h2>
+
+            <button type="button"
+                    class="service-modal-close"
+                    data-close-modal="serviceDetailsModal"
+                    aria-label="Close service details">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="service-modal-body"
+             id="serviceDetailsContent">
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-scissors"></i>
+
+                <p>Service details will appear here.</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="service-modal-footer">
+
+            <button type="button"
+                    class="service-btn secondary-btn"
+                    data-close-modal="serviceDetailsModal">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{{ block.super }}
+
+<script src="{% static 'js/admin_services.js' %}?v=3"></script>
+
+{% endblock %}

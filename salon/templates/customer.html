@@ -1,0 +1,379 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Enter your contact information and appointment preferences to complete your SalonEase booking.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Customer Details | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+    <link rel="stylesheet"
+          href="{% static 'css/stylists.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/customer.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'slots' %}"
+               class="home-link">
+
+                ← Back to Date & Time
+
+            </a>
+
+            <a href="/my-booking/"
+               class="my-booking-link">
+
+                My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+
+            Your Beauty Journey
+
+        </span>
+
+        <h1>Customer Details</h1>
+
+        <p>
+
+            Enter your contact information and personalise
+            your upcoming salon appointment.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        <div class="progress"
+             role="group"
+             aria-label="Booking progress">
+
+            <div class="step completed"
+                 aria-label="Step 1: Services completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Services</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 2: Stylist completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Stylist</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 3: Slot completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Slot</p>
+
+            </div>
+
+            <div class="step active"
+                 aria-current="step">
+
+                <span>4</span>
+
+                <p>Details</p>
+
+            </div>
+
+            <div class="step">
+
+                <span>5</span>
+
+                <p>Payment</p>
+
+            </div>
+
+        </div>
+
+        <form id="customerForm"
+              method="post"
+              novalidate>
+
+            {% csrf_token %}
+
+            <section class="customer-section">
+
+                <h2>Personal Information</h2>
+
+                <p class="section-description">
+
+                    Please provide accurate contact information.
+
+                </p>
+
+                <div class="form-group">
+
+                    <label for="fullName">
+
+                        Full Name *
+
+                    </label>
+
+                    <input type="text"
+                           id="fullName"
+                           name="fullName"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           minlength="2"
+                           maxlength="100"
+                           aria-describedby="nameError"
+                           required>
+
+                    <p class="error-message"
+                       id="nameError"
+                       role="alert">
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address *
+
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           autocomplete="email"
+                           maxlength="254"
+                           aria-describedby="emailError"
+                           required>
+
+                    <p class="error-message"
+                       id="emailError"
+                       role="alert">
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phone">
+
+                        Mobile Number *
+
+                    </label>
+
+                    <div class="phone-input">
+
+                        <span class="country-code">
+
+                            +91
+
+                        </span>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               placeholder="Enter 10-digit mobile number"
+                               autocomplete="tel-national"
+                               inputmode="numeric"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               aria-describedby="phoneError"
+                               required>
+
+                    </div>
+
+                    <p class="error-message"
+                       id="phoneError"
+                       role="alert">
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="suggestions">
+
+                        Special Requests / Suggestions (Optional)
+
+                    </label>
+
+                    <textarea id="suggestions"
+                              name="suggestions"
+                              rows="5"
+                              maxlength="1000"
+                              aria-describedby="characterCount"
+                              placeholder="Enter any special requests or preferences"></textarea>
+
+                    <div class="character-count">
+
+                        <span id="characterCount">0</span>
+                        / 1000 characters
+
+                    </div>
+
+                </div>
+
+                <div class="customer-notice">
+
+                    <h3>Your Information</h3>
+
+                    <p>
+
+                        Your contact details will be used
+                        to manage your salon appointment.
+
+                    </p>
+
+                    <p>
+
+                        Your appointment will be saved to the
+                        database after successful booking confirmation.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="summary">
+
+                <h2>Booking Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Selected Services</span>
+
+                    <span id="selectedServices">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Selected Stylist</span>
+
+                    <span id="selectedStylist">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Appointment Date</span>
+
+                    <span id="selectedDate">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Appointment Time</span>
+
+                    <span id="selectedTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Estimated End Time</span>
+
+                    <span id="estimatedEndTime">-</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Total Duration</span>
+
+                    <span id="totalDuration">
+
+                        0 minutes
+
+                    </span>
+
+                </div>
+
+                <div class="summary-row total">
+
+                    <span>Total Amount</span>
+
+                    <strong id="totalPrice">₹0</strong>
+
+                </div>
+
+                <button type="submit"
+                        id="continueBtn"
+                        disabled>
+
+                    Continue to Payment →
+
+                </button>
+
+                <a href="{% url 'slots' %}"
+                   class="back-btn">
+
+                    ← Back to Date & Time
+
+                </a>
+
+                <p id="message"
+                   role="status">
+                </p>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/customer.js' %}?v=3"></script>
+
+</body>
+
+</html>

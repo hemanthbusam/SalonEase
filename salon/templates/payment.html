@@ -1,0 +1,530 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Review your appointment details and select your preferred payment method with SalonEase.">
+
+    <meta name="theme-color" content="#df507c">
+
+    <title>Payment & Confirmation | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}?v=4">
+
+    <link rel="stylesheet"
+          href="{% static 'css/stylists.css' %}?v=3">
+
+    <link rel="stylesheet"
+          href="{% static 'css/payment.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="SalonEase Home">
+
+            Salon<span>Ease</span>
+
+        </a>
+
+        <nav class="booking-nav"
+             aria-label="Booking navigation">
+
+            <a href="{% url 'customer' %}"
+               class="home-link">
+
+                ← Back to Customer Details
+
+            </a>
+
+            <a href="{% url 'my_booking' %}"
+               class="my-booking-link">
+
+                My Booking
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="page-heading">
+
+        <span class="booking-badge">
+
+            Your Beauty Journey
+
+        </span>
+
+        <h1>Payment & Confirmation</h1>
+
+        <p>
+
+            Review your appointment details, choose your
+            preferred payment method and confirm your booking.
+
+        </p>
+
+    </section>
+
+    <main class="booking-container">
+
+        <div class="progress"
+             role="group"
+             aria-label="Booking progress">
+
+            <div class="step completed"
+                 aria-label="Step 1: Services completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Services</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 2: Stylist completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Stylist</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 3: Slot completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Slot</p>
+
+            </div>
+
+            <div class="step completed"
+                 aria-label="Step 4: Details completed">
+
+                <span aria-hidden="true">✓</span>
+
+                <p>Details</p>
+
+            </div>
+
+            <div class="step active"
+                 aria-current="step">
+
+                <span>5</span>
+
+                <p>Payment</p>
+
+            </div>
+
+        </div>
+
+        <section class="customer-summary">
+
+            <h2>Customer Information</h2>
+
+            <div class="summary-row">
+
+                <span>Full Name</span>
+
+                <span id="customerName">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Email Address</span>
+
+                <span id="customerEmail">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Mobile Number</span>
+
+                <span id="customerPhone">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Special Requests</span>
+
+                <span id="customerSuggestions">-</span>
+
+            </div>
+
+            <a href="{% url 'customer' %}"
+               class="edit-link">
+
+                Edit Customer Details
+
+            </a>
+
+        </section>
+
+        <section class="appointment-summary">
+
+            <h2>Appointment Details</h2>
+
+            <div class="summary-row">
+
+                <span>Selected Services</span>
+
+                <span id="selectedServices">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Selected Stylist</span>
+
+                <span id="selectedStylist">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Appointment Date</span>
+
+                <span id="selectedDate">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Appointment Time</span>
+
+                <span id="selectedTime">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Estimated End Time</span>
+
+                <span id="estimatedEndTime">-</span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Total Duration</span>
+
+                <span id="totalDuration">-</span>
+
+            </div>
+
+            <a href="{% url 'slots' %}"
+               class="edit-link">
+
+                Change Date & Time
+
+            </a>
+
+        </section>
+
+        <form id="paymentForm" method="post">
+
+            {% csrf_token %}
+
+            <section class="payment-section">
+
+                <h2>Select Payment Method</h2>
+
+                <p class="section-description">
+
+                    Choose your preferred payment method.
+
+                </p>
+
+                <div class="payment-methods"
+                     role="group"
+                     aria-label="Payment methods">
+
+                    <label class="payment-card">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="UPI"
+                               required>
+
+                        <div class="payment-icon"
+                             aria-hidden="true">
+
+                            📱
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <h3>UPI Payment</h3>
+
+                            <p>
+
+                                Google Pay, PhonePe, Paytm
+
+                            </p>
+
+                            <span class="demo-label">
+
+                                Demo Payment
+
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                    <label class="payment-card">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="Card"
+                               required>
+
+                        <div class="payment-icon"
+                             aria-hidden="true">
+
+                            💳
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <h3>Debit / Credit Card</h3>
+
+                            <p>
+
+                                Visa, Mastercard and RuPay
+
+                            </p>
+
+                            <span class="demo-label">
+
+                                Demo Payment
+
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                    <label class="payment-card">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="Pay at Salon"
+                               required>
+
+                        <div class="payment-icon"
+                             aria-hidden="true">
+
+                            💵
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <h3>Pay at Salon</h3>
+
+                            <p>
+
+                                Pay directly when you visit the salon.
+
+                            </p>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+                <div id="paymentNotice"
+                     class="payment-notice"
+                     role="status">
+
+                    Please select a payment method.
+
+                </div>
+
+            </section>
+
+            <section class="summary">
+
+                <h2>Payment Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Service Amount</span>
+
+                    <span id="serviceAmount">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Booking Fee</span>
+
+                    <span id="bookingFee">₹0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Payment Method</span>
+
+                    <span id="selectedPayment">
+
+                        Not Selected
+
+                    </span>
+
+                </div>
+
+                <div class="summary-row total">
+
+                    <span>Total Amount</span>
+
+                    <strong id="totalPrice">₹0</strong>
+
+                </div>
+
+                <div class="booking-notice">
+
+                    <h3>Important Information</h3>
+
+                    <p>
+
+                        Appointment availability will be checked
+                        again before confirming your booking.
+
+                    </p>
+
+                    <p>
+
+                        Your final booking amount will be
+                        calculated by our server.
+
+                    </p>
+
+                    <p>
+
+                        Your appointment is confirmed only after
+                        it has been successfully saved.
+
+                    </p>
+
+                    <p>
+
+                        UPI and card payments are currently
+                        demonstration options. No real online
+                        payment will be collected.
+
+                    </p>
+
+                </div>
+
+                <div id="bookingLoading"
+                     class="loading-state"
+                     role="status"
+                     hidden>
+
+                    <div class="loading-spinner"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+
+                        Creating your appointment.
+                        Please wait...
+
+                    </p>
+
+                </div>
+
+                <div id="bookingError"
+                     class="service-error"
+                     role="alert"
+                     hidden>
+
+                    <p id="bookingErrorMessage"></p>
+
+                    <a href="{% url 'slots' %}"
+                       id="changeSlotBtn"
+                       class="back-btn"
+                       hidden>
+
+                        Select Another Time Slot
+
+                    </a>
+
+                    <a href="{% url 'services' %}"
+                       id="changeServicesBtn"
+                       class="back-btn"
+                       hidden>
+
+                        Review Selected Services
+
+                    </a>
+
+                    <a href="{% url 'my_booking' %}"
+                       id="checkBookingBtn"
+                       class="back-btn"
+                       hidden>
+
+                        Check Existing Booking
+
+                    </a>
+
+                </div>
+
+                <button type="submit"
+                        id="continueBtn"
+                        disabled>
+
+                    Select Payment Method
+
+                </button>
+
+                <a href="{% url 'customer' %}"
+                   class="back-btn">
+
+                    ← Back to Customer Details
+
+                </a>
+
+                <p id="message"
+                   role="status">
+                </p>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <footer>
+
+        © {% now "Y" %} SalonEase. All rights reserved.
+
+    </footer>
+
+    <script src="{% static 'js/payment.js' %}?v=3"></script>
+
+</body>
+
+</html>

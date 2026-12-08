@@ -1,0 +1,271 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | SalonEase</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_login.css' %}?v=1">
+
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="brand-section">
+
+            <div class="brand-content">
+
+                <a href="{% url 'home' %}" class="brand-logo">
+                    SalonEase
+                </a>
+
+                <span class="admin-label">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    Manage your salon with ease.
+                </h1>
+
+                <p class="brand-description">
+                    Your complete salon management platform.
+                    Manage appointments, employees, customers
+                    and payments from one place.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <span class="feature-icon">📅</span>
+                        <span>Manage Appointments</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">👥</span>
+                        <span>Manage Employees</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✂️</span>
+                        <span>Manage Services</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span>Track Revenue</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">💳</span>
+                        <span>Manage Payments</span>
+                    </div>
+
+                </div>
+
+                <div class="brand-footer">
+                    SalonEase Management System
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <div class="login-header">
+
+                    <div class="login-icon">
+                        🔐
+                    </div>
+
+                    <h2>Admin Login</h2>
+
+                    <p>
+                        Welcome back! Please sign in
+                        to your admin account.
+                    </p>
+
+                </div>
+
+                {% if error %}
+
+                    <div class="login-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert {{ message.tags }}"
+                             role="status">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+                <form id="adminLoginForm"
+                      method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                👤
+                            </span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                maxlength="150"
+                                value="{{ username|default:'' }}"
+                                required
+                                autofocus
+                            >
+
+                        </div>
+
+                        <span id="usernameError"
+                              class="field-error">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        <span id="passwordError"
+                              class="field-error">
+                        </span>
+
+                    </div>
+
+                    <button type="submit"
+                            id="loginBtn"
+                            class="login-btn">
+
+                        <span id="loginBtnText">
+                            Sign In
+                        </span>
+
+                        <span id="loginSpinner"
+                              class="login-spinner"
+                              hidden>
+                        </span>
+
+                    </button>
+
+                    <p id="formMessage"
+                       class="form-message"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+
+                </form>
+
+                <div class="login-help">
+
+                    <p>
+                        Forgot your password?
+                    </p>
+
+                    <span>
+                        Contact your system administrator.
+                    </span>
+
+                </div>
+
+                <a href="{% url 'home' %}"
+                   class="back-home">
+
+                    ← Back to SalonEase
+
+                </a>
+
+                <div class="security-notice">
+
+                    <span>🛡️</span>
+
+                    <p>
+                        Secure access for authorized
+                        administrators only.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <footer class="login-footer">
+
+                &copy; {% now "Y" %} SalonEase.
+                All rights reserved.
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script
+        src="{% static 'js/admin_login.js' %}?v=1">
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1243 @@
+.booking-container {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.success-section {
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f5, #fffafa);
+    border: 1px solid #f1dce4;
+    border-radius: 18px;
+    padding: 40px 25px;
+    margin-bottom: 30px;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    background: #e8f7ed;
+    border: 2px solid #29965c;
+    border-radius: 50%;
+    color: #15803d;
+    font-size: 45px;
+    font-weight: 700;
+    box-shadow: 0 0 0 8px rgba(41, 150, 92, 0.10);
+    animation: successAnimation 0.6s ease;
+}
+
+@keyframes successAnimation {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-section h1,
+.success-section h2,
+#confirmationTitle {
+    color: #15803d;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.success-section p,
+#confirmationMessage {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#bookingStatusIcon.cancelled {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #dc2626;
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.08);
+}
+
+#bookingStatusIcon.rescheduled {
+    background: #e8f1ff;
+    border-color: #2563eb;
+    color: #2563eb;
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.08);
+}
+
+#bookingStatusIcon.pending {
+    background: #fff3cd;
+    border-color: #d69e2e;
+    color: #856404;
+    box-shadow: 0 0 0 8px rgba(214, 158, 46, 0.08);
+}
+
+#confirmationTitle.cancelled {
+    color: #dc2626;
+}
+
+#confirmationTitle.rescheduled {
+    color: #2563eb;
+}
+
+#confirmationTitle.pending {
+    color: #856404;
+}
+
+.booking-id-box,
+.booking-reference {
+    background: #ffffff;
+    border: 1px dashed #df507c;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0 18px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.success-section .booking-reference,
+.success-section .booking-id-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.booking-id-box span,
+.booking-reference p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#bookingId {
+    color: #b83260;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.booking-status {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+#bookingStatus,
+#paymentStatus {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#bookingStatus.confirmed,
+#bookingStatus.completed,
+#paymentStatus.paid {
+    background: #e8f7ed;
+    color: #15803d;
+}
+
+#bookingStatus.pending,
+#paymentStatus.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+#bookingStatus.rescheduled,
+#paymentStatus.refunded {
+    background: #e8f1ff;
+    color: #2563eb;
+}
+
+#bookingStatus.cancelled,
+#paymentStatus.cancelled,
+#paymentStatus.failed {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+#paymentStatus.demo-paid,
+#paymentStatus.demo_paid {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.booking-created,
+#bookingCreated {
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.customer-summary,
+.appointment-summary,
+.payment-summary,
+.instructions-section,
+.booking-actions {
+    background: #ffffff;
+    border: 1px solid #f1dce4;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(223, 80, 124, 0.06);
+}
+
+.customer-summary h2,
+.appointment-summary h2,
+.payment-summary h2,
+.instructions-section h2,
+.booking-actions h2 {
+    color: #302029;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1dce4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.summary-row span:first-child {
+    color: #666666;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.summary-row span:last-child {
+    color: #302029;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+#customerName,
+#customerEmail,
+#customerPhone,
+#customerSuggestions,
+#selectedServices,
+#selectedStylist,
+#selectedDate,
+#selectedTime,
+#selectedEndTime,
+#totalDuration,
+#paymentMethod,
+#paymentStatus {
+    max-width: 65%;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#selectedEndTime {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.payment-summary {
+    background: #fff5f8;
+    border-color: #f1dce4;
+}
+
+.payment-summary .summary-row {
+    border-bottom-color: #efd6df;
+}
+
+#paymentMethod {
+    color: #b83260;
+    font-weight: 700;
+}
+
+#paymentStatus {
+    font-weight: 600;
+}
+
+#serviceAmount,
+#bookingFee {
+    color: #302029;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.summary-row.total {
+    align-items: center;
+    border-top: 2px solid #e8b8c8;
+    border-bottom: none;
+    margin-top: 15px;
+    padding-top: 20px;
+}
+
+.summary-row.total span {
+    color: #302029;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#totalPrice {
+    color: #b83260;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.payment-notice {
+    background: #fff8e8;
+    border: 1px solid #f1d89b;
+    border-left: 4px solid #d69e2e;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #856404;
+    overflow-wrap: anywhere;
+}
+
+.payment-notice:empty {
+    display: none;
+}
+
+.payment-notice.offline {
+    background: #fff8e8;
+    border-color: #f1d89b;
+    border-left-color: #d69e2e;
+    color: #856404;
+}
+
+.payment-notice.online {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+    border-left-color: #7e22ce;
+    color: #7e22ce;
+}
+
+.payment-notice.paid {
+    background: #e8f7ed;
+    border-color: #b7dfc4;
+    border-left-color: #29965c;
+    color: #15803d;
+}
+
+.instructions-section,
+.appointment-instructions {
+    background: #fff8e8;
+    border: 1px solid #f1d89b;
+    border-left: 4px solid #d69e2e;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.instructions-section h2,
+.appointment-instructions h2 {
+    color: #856404;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.instructions-section ul,
+.appointment-instructions ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+.instructions-section li,
+.appointment-instructions li {
+    color: #806329;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.instructions-section li:last-child,
+.appointment-instructions li:last-child {
+    margin-bottom: 0;
+}
+
+.booking-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.booking-actions h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 15px 18px;
+    border: 2px solid #b83260;
+    border-radius: 30px;
+    background: #b83260;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    margin: 0;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+    background: #98254d;
+    border-color: #98254d;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.action-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.download-btn,
+#downloadReceiptBtn {
+    background: #b83260;
+    color: #ffffff;
+    border-color: #b83260;
+}
+
+.download-btn:hover:not(:disabled),
+#downloadReceiptBtn:hover:not(:disabled) {
+    background: #98254d;
+    border-color: #98254d;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(184, 50, 96, 0.18);
+}
+
+.view-btn,
+#viewBookingBtn,
+.reschedule-btn,
+#rescheduleBtn {
+    background: #ffffff;
+    color: #b83260;
+    border-color: #b83260;
+}
+
+.view-btn:hover:not(:disabled),
+#viewBookingBtn:hover:not(:disabled),
+.reschedule-btn:hover:not(:disabled),
+#rescheduleBtn:hover:not(:disabled) {
+    background: #b83260;
+    border-color: #b83260;
+    color: #ffffff;
+}
+
+.secondary-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cancel-btn,
+.booking-actions #cancelBtn {
+    background: #ffffff;
+    color: #dc2626;
+    border: 2px solid #dc2626;
+}
+
+.booking-actions #cancelBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 15px 18px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.cancel-btn:hover:not(:disabled),
+.booking-actions #cancelBtn:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.cancel-btn:active:not(:disabled),
+.booking-actions #cancelBtn:active:not(:disabled) {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+}
+
+.home-btn {
+    background: #302029;
+    border-color: #302029;
+    color: #ffffff;
+    margin-bottom: 0;
+}
+
+.home-btn:hover:not(:disabled) {
+    background: #171217;
+    border-color: #171217;
+    color: #ffffff;
+}
+
+.action-btn:disabled,
+.booking-actions #cancelBtn:disabled,
+#downloadReceiptBtn:disabled,
+#viewBookingBtn:disabled,
+#rescheduleBtn:disabled {
+    background: #eeeeee;
+    color: #777777;
+    border-color: #dddddd;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.action-btn:focus-visible,
+.booking-actions #cancelBtn:focus-visible,
+#retryBtn:focus-visible {
+    outline: 2px solid #b83260;
+    outline-offset: 4px;
+}
+
+#managementNotice {
+    background: #fff5f8;
+    border: 1px solid #f1dce4;
+    border-radius: 10px;
+    padding: 14px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#managementNotice:empty {
+    display: none;
+}
+
+#message {
+    color: #b83260;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+#message.success {
+    color: #15803d;
+}
+
+#message.error {
+    color: #dc2626;
+}
+
+#message:empty {
+    display: none;
+}
+
+.thank-you-section {
+    text-align: center;
+    border-top: 1px solid #f1dce4;
+    padding: 25px 15px;
+}
+
+.thank-you-section h2,
+.thank-you-section h3 {
+    color: #b83260;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.thank-you-section p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.thank-you-section small {
+    display: block;
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#demoPaymentDisclaimer {
+    background: #fff8e8;
+    border: 1px solid #f1d89b;
+    border-radius: 8px;
+    padding: 12px;
+    color: #856404;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+#loadingBooking {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+#loadingBooking .loading-spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #fce4ec;
+    border-top-color: #b83260;
+    border-radius: 50%;
+    animation: confirmationSpin 0.8s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes confirmationSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#loadingBooking h3 {
+    color: #b83260;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#loadingBooking p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#bookingError {
+    background: #fff5f5;
+    border: 1px solid #f5b7b7;
+    border-left: 4px solid #dc2626;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#bookingError h2 {
+    color: #dc2626;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+#bookingErrorMessage {
+    color: #b91c1c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+#retryBtn {
+    min-height: 44px;
+    background: #b83260;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+#retryBtn:hover:not(:disabled) {
+    background: #98254d;
+}
+
+#retryBtn:disabled {
+    background: #cccccc;
+    color: #555555;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+
+    .booking-container {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .success-section {
+        padding: 30px 20px;
+        margin-bottom: 25px;
+    }
+
+    .success-icon {
+        width: 72px;
+        height: 72px;
+        font-size: 38px;
+    }
+
+    .success-section h1,
+    .success-section h2,
+    #confirmationTitle {
+        font-size: 26px;
+    }
+
+    .customer-summary,
+    .appointment-summary,
+    .payment-summary,
+    .instructions-section,
+    .appointment-instructions,
+    .booking-actions {
+        padding: 20px;
+    }
+
+    .customer-summary h2,
+    .appointment-summary h2,
+    .payment-summary h2,
+    .booking-actions h2 {
+        font-size: 21px;
+    }
+
+    .summary-row {
+        font-size: 14px;
+        gap: 12px;
+    }
+
+    #bookingId {
+        font-size: 22px;
+    }
+
+    #totalPrice {
+        font-size: 25px;
+    }
+
+    .action-btn,
+    .booking-actions #cancelBtn {
+        font-size: 14px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .booking-container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .success-section {
+        padding: 25px 12px;
+        border-radius: 14px;
+    }
+
+    .success-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .success-section h1,
+    .success-section h2,
+    #confirmationTitle {
+        font-size: 22px;
+    }
+
+    .success-section p,
+    #confirmationMessage {
+        font-size: 13px;
+    }
+
+    .booking-id-box,
+    .booking-reference {
+        padding: 14px 10px;
+        margin-top: 18px;
+    }
+
+    #bookingId {
+        font-size: 18px;
+        letter-spacing: 0;
+    }
+
+    #bookingStatus,
+    #paymentStatus {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    .booking-created,
+    #bookingCreated {
+        font-size: 11px;
+    }
+
+    .customer-summary,
+    .appointment-summary,
+    .payment-summary,
+    .instructions-section,
+    .appointment-instructions,
+    .booking-actions {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .customer-summary h2,
+    .appointment-summary h2,
+    .payment-summary h2,
+    .booking-actions h2 {
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    .summary-row span:first-child {
+        flex-shrink: 1;
+    }
+
+    .summary-row.total {
+        padding-top: 15px;
+        margin-top: 10px;
+    }
+
+    .summary-row.total span {
+        font-size: 16px;
+    }
+
+    #totalPrice {
+        font-size: 23px;
+    }
+
+    .payment-notice {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .instructions-section h2,
+    .appointment-instructions h2 {
+        font-size: 18px;
+    }
+
+    .instructions-section li,
+    .appointment-instructions li {
+        font-size: 13px;
+    }
+
+    .secondary-actions {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .action-btn,
+    .booking-actions #cancelBtn {
+        min-height: 46px;
+        padding: 13px 12px;
+        font-size: 13px;
+    }
+
+    #managementNotice {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .thank-you-section {
+        padding: 20px 10px;
+    }
+
+    .thank-you-section h2,
+    .thank-you-section h3 {
+        font-size: 19px;
+    }
+
+    .thank-you-section p {
+        font-size: 13px;
+    }
+
+    #demoPaymentDisclaimer {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    #bookingError {
+        padding: 18px 12px;
+    }
+
+    #bookingError h2 {
+        font-size: 18px;
+    }
+
+    #bookingErrorMessage {
+        font-size: 13px;
+    }
+
+    #loadingBooking h3 {
+        font-size: 18px;
+    }
+
+    #loadingBooking p {
+        font-size: 13px;
+    }
+
+    #message {
+        font-size: 13px;
+    }
+
+}
+
+@media screen and (max-width: 360px) {
+
+    .success-section {
+        padding: 22px 10px;
+    }
+
+    #confirmationTitle {
+        font-size: 20px;
+    }
+
+    #bookingId {
+        font-size: 16px;
+    }
+
+    .customer-summary,
+    .appointment-summary,
+    .payment-summary,
+    .instructions-section,
+    .appointment-instructions,
+    .booking-actions {
+        padding: 12px;
+    }
+
+    .summary-row {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .customer-summary h2,
+    .appointment-summary h2,
+    .payment-summary h2,
+    .booking-actions h2 {
+        font-size: 18px;
+    }
+
+    #totalPrice {
+        font-size: 21px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .success-icon,
+    #loadingBooking .loading-spinner {
+        animation: none;
+    }
+
+    .action-btn,
+    .booking-actions #cancelBtn,
+    #retryBtn {
+        transition: none;
+    }
+
+    .action-btn:hover:not(:disabled) {
+        transform: none;
+    }
+
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+
+    html,
+    body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    header,
+    footer,
+    .page-heading,
+    .progress,
+    .booking-actions,
+    .instructions-section,
+    .appointment-instructions,
+    #loadingBooking,
+    #bookingError,
+    .success-icon,
+    #managementNotice,
+    #message {
+        display: none !important;
+    }
+
+    .booking-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        box-sizing: border-box;
+    }
+
+    .success-section {
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0;
+        padding: 8px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .success-section::before {
+        content: "SalonEase - Booking Receipt";
+        display: block;
+        color: #b83260;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .success-section h1,
+    .success-section h2,
+    #confirmationTitle {
+        font-size: 17px !important;
+        line-height: 1.4;
+        margin-bottom: 5px !important;
+    }
+
+    .success-section p,
+    #confirmationMessage {
+        font-size: 11px !important;
+        line-height: 1.5;
+        margin: 3px 0;
+    }
+
+    .booking-id-box,
+    .booking-reference,
+    .success-section .booking-reference {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        border-radius: 6px;
+        padding: 8px 15px !important;
+        margin: 8px 0 !important;
+        gap: 4px;
+    }
+
+    .booking-id-box span,
+    .booking-reference p {
+        font-size: 11px !important;
+    }
+
+    #bookingId {
+        color: #000000 !important;
+        font-size: 16px !important;
+        letter-spacing: 0.5px;
+    }
+
+    .booking-status,
+    .booking-created,
+    #bookingCreated {
+        font-size: 11px !important;
+        margin: 5px 0 !important;
+    }
+
+    .customer-summary,
+    .appointment-summary,
+    .payment-summary {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        border-radius: 8px;
+        padding: 10px !important;
+        margin: 8px 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .customer-summary h2,
+    .appointment-summary h2,
+    .payment-summary h2,
+    .summary h2 {
+        color: #000000 !important;
+        font-size: 15px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .summary-row {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 5px 0 !important;
+        margin: 0 !important;
+        gap: 10px;
+        font-size: 11px !important;
+        line-height: 1.5;
+        border-bottom-color: #dddddd;
+    }
+
+    .summary-row span:first-child {
+        color: #555555 !important;
+        flex-shrink: 1;
+    }
+
+    .summary-row span:last-child {
+        color: #000000 !important;
+        text-align: right;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    #bookingStatus,
+    #paymentStatus {
+        background: transparent !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+        padding: 0 !important;
+    }
+
+    #paymentMethod,
+    #selectedEndTime {
+        color: #000000 !important;
+    }
+
+    .summary-row.total {
+        border-top: 1px solid #999999;
+        margin-top: 6px !important;
+        padding-top: 8px !important;
+        align-items: center;
+    }
+
+    .summary-row.total span {
+        font-size: 14px !important;
+    }
+
+    #totalPrice {
+        color: #000000 !important;
+        font-size: 19px !important;
+    }
+
+    .payment-notice {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        color: #000000 !important;
+        padding: 8px !important;
+        margin-top: 8px !important;
+        font-size: 10px !important;
+    }
+
+    .thank-you-section {
+        padding: 8px !important;
+        margin-top: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .thank-you-section h2,
+    .thank-you-section h3 {
+        color: #b83260;
+        font-size: 15px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .thank-you-section p,
+    .thank-you-section small {
+        color: #555555 !important;
+        font-size: 10px !important;
+        margin-bottom: 5px;
+    }
+
+    #demoPaymentDisclaimer {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        color: #000000 !important;
+        font-size: 10px !important;
+        padding: 6px !important;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+}
